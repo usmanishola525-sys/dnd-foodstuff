@@ -59,15 +59,17 @@ async function submitOrder(e){
  const paymentMethod=document.getElementById('payment').value;
  const items=Object.entries(basket).map(([name,quantity])=>({name,quantity}));
  const button=e.submitter;button.disabled=true;button.textContent='Submitting…';
+ const whatsappWindow=window.open('about:blank','_blank');
  try{
   const {data,error}=await supabaseClient.rpc('submit_customer_order',{p_customer_name:customerName,p_customer_phone:customerPhone,p_delivery_address:deliveryAddress,p_payment_method:paymentMethod,p_items:items});
   if(error)throw error;
   const summary=items.map(i=>i.name+' x '+i.quantity).join('\n');
   const msg='DND FOODSTUFF ORDER\nOrder reference: '+data+'\nName: '+customerName+'\nPhone: '+customerPhone+'\nAddress / pickup: '+deliveryAddress+'\nPayment preference: '+paymentMethod+'\nItems:\n'+summary+'\nPlease confirm availability, delivery fee and total price.';
-  window.open('https://wa.me/'+DND_WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  alert('Your order has been recorded. WhatsApp will open so you can send the order details to DND.');
+  const whatsappUrl='https://wa.me/'+DND_WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
+  if(whatsappWindow){whatsappWindow.location.href=whatsappUrl;}else{alert('Your order was recorded. Please open WhatsApp and message +2349132832020 with reference '+data+'.');}
+  alert('Your order has been recorded. Send the prepared message in WhatsApp to notify DND.');
   basket={};update();document.getElementById('modal').classList.remove('open');e.target.reset();
- }catch(err){alert('We could not record your order yet. Please contact DND on WhatsApp directly. Details: '+(err.message||'Please try again.'));}
+ }catch(err){if(whatsappWindow)whatsappWindow.close();alert('We could not record your order yet. Please contact DND on WhatsApp directly. Details: '+(err.message||'Please try again.'));}
  finally{button.disabled=false;button.textContent='Prepare order';}
 }
 </script></body></html>
