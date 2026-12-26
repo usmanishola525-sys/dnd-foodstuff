@@ -41,9 +41,33 @@ footer{background:#092f1a;color:#dce9df;padding:28px 20px;text-align:center;font
 <footer>© <span id="year"></span> DND Foodstuff & Palm Oil · A business of DND Multipurpose Company Ltd.</footer>
 <button class="cart" onclick="openCart()">Order basket (<span id="count">0</span>)</button>
 <div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeCart()">Close</button><h2>Your order</h2><div id="items" class="muted">Your basket is empty.</div><form onsubmit="submitOrder(event)"><label>Full name</label><input id="name" required><label>Phone number</label><input id="phone" required><label>Delivery address / pickup preference</label><textarea id="address" required></textarea><label>Payment method</label><select id="payment"><option>Bank transfer</option><option>Cash on delivery</option></select><button class="btn" type="submit">Prepare order</button><p class="muted" style="font-size:12px">Your order will be sent to DND on WhatsApp. We will confirm availability, total cost and payment instructions.</p></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 let basket={};document.getElementById('year').textContent=new Date().getFullYear();
-function add(n){basket[n]=(basket[n]||0)+1;update();}function update(){let c=Object.values(basket).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=c;document.getElementById('items').innerHTML=c?Object.entries(basket).map(([n,q])=>`${n}: ${q}`).join('<br>'):'Your basket is empty.';}
-function openCart(){document.getElementById('modal').classList.add('open');update()}function closeCart(){document.getElementById('modal').classList.remove('open')}
-const DND_WHATSAPP_NUMBER='2349132832020';function submitOrder(e){e.preventDefault();if(!Object.keys(basket).length){alert('Add at least one product first.');return}const summary=Object.entries(basket).map(([n,q])=>n+' x '+q).join('\\n');const msg='DND FOODSTUFF ORDER\\nName: '+document.getElementById('name').value+'\\nPhone: '+document.getElementById('phone').value+'\\nAddress / pickup: '+document.getElementById('address').value+'\\nPayment preference: '+document.getElementById('payment').value+'\\nItems:\\n'+summary+'\\nPlease confirm availability, delivery fee and total price.';window.open('https://wa.me/'+DND_WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');}let summary=Object.entries(basket).map(([n,q])=>`${n} x ${q}`).join(', ');let msg=`DND FOODSTUFF ORDER\nName: ${name.value}\nPhone: ${phone.value}\nAddress: ${address.value}\nPayment: ${payment.value}\nItems: ${summary}\nPlease confirm availability and total price.`;alert('Order summary prepared. Connect the official WhatsApp number and live checkout before accepting real orders.\\n\\n'+msg); }
+const supabaseClient=window.supabase.createClient(window.DND_SUPABASE_URL,window.DND_SUPABASE_PUBLISHABLE_KEY);
+const DND_WHATSAPP_NUMBER='2349132832020';
+function add(n){basket[n]=(basket[n]||0)+1;update();}
+function update(){let c=Object.values(basket).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=c;document.getElementById('items').innerHTML=c?Object.entries(basket).map(([n,q])=>n+': '+q).join('<br>'):'Your basket is empty.';}
+function openCart(){document.getElementById('modal').classList.add('open');update();}
+function closeCart(){document.getElementById('modal').classList.remove('open');}
+async function submitOrder(e){
+ e.preventDefault();
+ if(!Object.keys(basket).length){alert('Add at least one product first.');return;}
+ const customerName=document.getElementById('name').value.trim();
+ const customerPhone=document.getElementById('phone').value.trim();
+ const deliveryAddress=document.getElementById('address').value.trim();
+ const paymentMethod=document.getElementById('payment').value;
+ const items=Object.entries(basket).map(([name,quantity])=>({name,quantity}));
+ const button=e.submitter;button.disabled=true;button.textContent='Submitting…';
+ try{
+  const {data,error}=await supabaseClient.rpc('submit_customer_order',{p_customer_name:customerName,p_customer_phone:customerPhone,p_delivery_address:deliveryAddress,p_payment_method:paymentMethod,p_items:items});
+  if(error)throw error;
+  const summary=items.map(i=>i.name+' x '+i.quantity).join('\n');
+  const msg='DND FOODSTUFF ORDER\nOrder reference: '+data+'\nName: '+customerName+'\nPhone: '+customerPhone+'\nAddress / pickup: '+deliveryAddress+'\nPayment preference: '+paymentMethod+'\nItems:\n'+summary+'\nPlease confirm availability, delivery fee and total price.';
+  window.open('https://wa.me/'+DND_WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  alert('Your order has been recorded. WhatsApp will open so you can send the order details to DND.');
+  basket={};update();document.getElementById('modal').classList.remove('open');e.target.reset();
+ }catch(err){alert('We could not record your order yet. Please contact DND on WhatsApp directly. Details: '+(err.message||'Please try again.'));}
+ finally{button.disabled=false;button.textContent='Prepare order';}
+}
 </script></body></html>
