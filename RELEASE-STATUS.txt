@@ -1,0 +1,19 @@
+DND FOODSTUFF RELEASE STATUS
+
+READY IN THIS PACKAGE
+[yes] Green/white responsive storefront
+[yes] Basket preview and order summary preparation
+[yes] Supabase browser client configuration
+[yes] Owner sign-in and admin_users authorization check
+[yes] Product create/list and stock quantity update UI
+[yes] Read-only owner-access verification SQL
+
+NOT LIVE / REQUIRES NEXT IMPLEMENTATION AND TESTING
+[no] Customer orders persisted in database
+[no] Paystack / Flutterwave checkout or webhook verification
+[no] Confirmed WhatsApp ordering destination
+[no] Rider accounts, assignment, GPS tracking or live map
+[no] In-app chat/calling or dispatch provider integrations
+[no] Full suppliers, purchases, expenses, reports and staff-role screens
+
+Do not advertise unavailable functions as active. Keep all secret keys server-side.

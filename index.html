@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DND Foodstuff & Palm Oil</title>
+<style>
+:root{--green:#176b3a;--deep:#0d4827;--mint:#eaf5ed;--gold:#e4b84b;--ink:#18251d;--muted:#66736a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial,sans-serif;color:var(--ink);background:#fbfdfb}
+header{background:white;border-bottom:1px solid #e3ece5;position:sticky;top:0;z-index:5}.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;color:var(--green);font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.5px}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:600;font-size:14px}
+.btn{display:inline-block;background:var(--green);color:white;border:0;border-radius:9px;padding:12px 17px;text-decoration:none;font-weight:700;cursor:pointer}.btn.alt{background:white;color:var(--green);border:1px solid var(--green)}
+.hero{background:linear-gradient(115deg,#eaf5ed,#f7fbf5);padding:68px 20px}.hero-in{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:12px 0 18px;color:var(--deep)}.hero p{max-width:580px;color:#526257;font-size:18px}
+.hero-card{background:white;border-radius:20px;padding:28px;box-shadow:0 14px 40px #174a2612;border:1px solid #e2eee4}
+.hero-card strong{font-size:22px;color:var(--green)}.hero-card li{margin:12px 0;color:#526257}
+section{max-width:1120px;margin:auto;padding:54px 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}h2{font-size:30px;color:var(--deep);margin:0 0 8px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:white;border:1px solid #e3ece5;border-radius:15px;padding:20px}.product .emoji{font-size:34px}.product h3{margin:10px 0 4px}.price{color:var(--green);font-weight:800;margin:10px 0}.product button{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:var(--mint);padding:22px;border-radius:14px}.step b{color:var(--green)}
+.contact{background:var(--deep);color:white;border-radius:18px;padding:30px}.contact h2{color:white}.contact a{color:white}
+footer{background:#092f1a;color:#dce9df;padding:28px 20px;text-align:center;font-size:13px}
+.cart{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--green);color:white;border:0;border-radius:50px;padding:15px 20px;box-shadow:0 8px 24px #0002;font-weight:800;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.panel{background:white;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:24px}.panel input,.panel select,.panel textarea{width:100%;padding:12px;border:1px solid #ccd8ce;border-radius:8px;margin:6px 0 14px;font:inherit}.panel label{font-weight:700;font-size:13px}.close{float:right;border:0;background:#edf4ee;border-radius:7px;padding:7px 11px;cursor:pointer}
+@media(max-width:760px){nav{display:none}.hero-in{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.section-head{display:block}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand">DND FOODSTUFF & PALM OIL<small>DND MULTIPURPOSE COMPANY LTD.</small></div><nav><a href="#products">Products</a><a href="#how">How to order</a><a href="#contact">Contact</a><a href="admin.html">Admin</a></nav></div></header>
+<div class="hero"><div class="hero-in"><div><div class="eyebrow">Quality foodstuff • Wholesale & retail</div><h1>Your trusted source for everyday food essentials.</h1><p>Shop palm oil and carefully selected foodstuff in Ado-Ekiti. Order online, pay securely, or choose transfer and cash on delivery where available.</p><a class="btn" href="#products">Browse products</a> <a class="btn alt" href="#contact">Contact us</a></div><div class="hero-card"><strong>Welcome to DND</strong><ul><li>Palm oil sourced directly from producers</li><li>Retail and bulk/wholesale enquiries</li><li>Order online or through WhatsApp</li><li>Serving Ado-Ekiti and surrounding areas</li></ul></div></div></div>
+<section id="products"><div class="section-head"><div><div class="eyebrow">Our catalogue</div><h2>Shop popular products</h2><div class="muted">Prices can be updated by the business before launch.</div></div></div>
+<div class="grid">
+<div class="product"><div class="emoji">🫗</div><h3>Palm Oil</h3><div class="muted">Available in litres and kegs. Ask about bulk quantities.</div><div class="price">Price on request</div><button class="btn" onclick="add('Palm Oil')">Add to order</button></div>
+<div class="product"><div class="emoji">🍚</div><h3>Rice</h3><div class="muted">Retail and wholesale quantities.</div><div class="price">Price on request</div><button class="btn" onclick="add('Rice')">Add to order</button></div>
+<div class="product"><div class="emoji">🫘</div><h3>Beans</h3><div class="muted">Ask for available varieties and bag sizes.</div><div class="price">Price on request</div><button class="btn" onclick="add('Beans')">Add to order</button></div>
+<div class="product"><div class="emoji">🌾</div><h3>Garri</h3><div class="muted">Available for household and bulk orders.</div><div class="price">Price on request</div><button class="btn" onclick="add('Garri')">Add to order</button></div>
+<div class="product"><div class="emoji">🌶️</div><h3>Dried Pepper & Spices</h3><div class="muted">Ask us about current options.</div><div class="price">Price on request</div><button class="btn" onclick="add('Dried Pepper & Spices')">Add to order</button></div>
+<div class="product"><div class="emoji">🦐</div><h3>Crayfish</h3><div class="muted">Retail and wholesale quantities.</div><div class="price">Price on request</div><button class="btn" onclick="add('Crayfish')">Add to order</button></div>
+</div></section>
+<section id="how"><div class="eyebrow">Simple ordering</div><h2>How to order</h2><div class="steps"><div class="step"><b>1. Choose products</b><p class="muted">Add items to your order and enter the quantity you need.</p></div><div class="step"><b>2. Select payment</b><p class="muted">Choose card payment, bank transfer, or cash on delivery (subject to confirmation).</p></div><div class="step"><b>3. Confirm delivery</b><p class="muted">We contact you to confirm availability, total cost and delivery or pickup.</p></div></div></section>
+<section id="contact"><div class="contact"><div class="eyebrow" style="color:#bfe4c9">Get in touch</div><h2>Need a wholesale quote?</h2><p>Contact DND Foodstuff & Palm Oil for current prices, bulk orders and availability.</p><p><b>Location:</b> Ado-Ekiti, Ekiti State, Nigeria</p><p><b>WhatsApp:</b> Add your business number before publishing</p><a href="#" onclick="alert('Please add the official WhatsApp number in the website settings before launch.');return false">WhatsApp ordering setup pending</a></div></section>
+<footer>© <span id="year"></span> DND Foodstuff & Palm Oil · A business of DND Multipurpose Company Ltd.</footer>
+<button class="cart" onclick="openCart()">Order basket (<span id="count">0</span>)</button>
+<div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeCart()">Close</button><h2>Your order</h2><div id="items" class="muted">Your basket is empty.</div><form onsubmit="submitOrder(event)"><label>Full name</label><input id="name" required><label>Phone number</label><input id="phone" required><label>Delivery address / pickup preference</label><textarea id="address" required></textarea><label>Payment method</label><select id="payment"><option>Card payment (integration pending)</option><option>Bank transfer</option><option>Cash on delivery</option></select><button class="btn" type="submit">Prepare order</button><p class="muted" style="font-size:12px">This starter prepares an order summary. Live checkout and WhatsApp submission require setup before launch.</p></form></div></div>
+<script>
+let basket={};document.getElementById('year').textContent=new Date().getFullYear();
+function add(n){basket[n]=(basket[n]||0)+1;update();}function update(){let c=Object.values(basket).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=c;document.getElementById('items').innerHTML=c?Object.entries(basket).map(([n,q])=>`${n}: ${q}`).join('<br>'):'Your basket is empty.';}
+function openCart(){document.getElementById('modal').classList.add('open');update()}function closeCart(){document.getElementById('modal').classList.remove('open')}
+function submitOrder(e){e.preventDefault();if(!Object.keys(basket).length){alert('Add at least one product first.');return}let summary=Object.entries(basket).map(([n,q])=>`${n} x ${q}`).join(', ');let msg=`DND FOODSTUFF ORDER\nName: ${name.value}\nPhone: ${phone.value}\nAddress: ${address.value}\nPayment: ${payment.value}\nItems: ${summary}\nPlease confirm availability and total price.`;alert('Order summary prepared. Connect the official WhatsApp number and live checkout before accepting real orders.\\n\\n'+msg); }
+</script></body></html>
