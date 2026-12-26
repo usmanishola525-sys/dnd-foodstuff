@@ -7,6 +7,7 @@ ALTER TABLE public.orders
   ADD COLUMN IF NOT EXISTS subtotal numeric(12,2) DEFAULT 0,
   ADD COLUMN IF NOT EXISTS delivery_fee numeric(12,2) DEFAULT 0,
   ADD COLUMN IF NOT EXISTS total_amount numeric(12,2) DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS stock_restored_at timestamptz,
   ADD COLUMN IF NOT EXISTS items jsonb NOT NULL DEFAULT '[]'::jsonb;
 
 CREATE TABLE IF NOT EXISTS public.store_settings (
@@ -121,7 +122,7 @@ CREATE OR REPLACE FUNCTION public.restore_dnd_stock_on_cancel()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE item jsonb;
 BEGIN
-  IF NEW.order_status='cancelled' AND OLD.order_status IS DISTINCT FROM NEW.order_status THEN
+  IF NEW.order_status='cancelled' AND OLD.order_status IS DISTINCT FROM NEW.order_status AND NEW.stock_restored_at IS NULL THEN
     FOR item IN SELECT value FROM jsonb_array_elements(coalesce(NEW.items,'[]'::jsonb))
     LOOP
       IF item ? 'product_id' AND item ? 'quantity' THEN
@@ -130,6 +131,7 @@ BEGIN
           WHERE id=(item->>'product_id')::uuid;
       END IF;
     END LOOP;
+    UPDATE public.orders SET stock_restored_at=now() WHERE id=NEW.id AND stock_restored_at IS NULL;
   END IF;
   RETURN NEW;
 END;
