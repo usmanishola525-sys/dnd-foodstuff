@@ -1,4 +1,4 @@
--- DND Foodstuff: add a ₦30 bank-transfer processing charge to the stored order total.
+-- DND Foodstuff: add a ₦50 bank-transfer processing charge to the stored order total.
 -- Run this migration once in Supabase SQL Editor.
 ALTER TABLE public.orders
   ADD COLUMN IF NOT EXISTS transfer_fee numeric(12,2) NOT NULL DEFAULT 0;
@@ -11,7 +11,7 @@ CREATE OR REPLACE FUNCTION public.submit_customer_order(
   p_payment_method text,
   p_items jsonb,
   p_order_type text DEFAULT 'retail',
-  p_transfer_fee numeric DEFAULT 30
+  p_transfer_fee numeric DEFAULT 50
 ) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE
@@ -35,7 +35,7 @@ BEGIN
 
   SELECT delivery_fee INTO delivery_value FROM public.store_settings WHERE id=1;
   delivery_value := coalesce(delivery_value,0);
-  transfer_value := CASE WHEN p_payment_method='Bank transfer' THEN 30 ELSE 0 END;
+  transfer_value := CASE WHEN p_payment_method='Bank transfer' THEN 50 ELSE 0 END;
 
   FOR item IN SELECT value FROM jsonb_array_elements(p_items) LOOP
     IF coalesce(item->>'name','')='' OR length(item->>'name')>120 THEN RAISE EXCEPTION 'One or more basket items are invalid'; END IF;
