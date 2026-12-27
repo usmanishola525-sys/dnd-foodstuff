@@ -1032,7 +1032,7 @@ function dndUpdateCartScreen(){
  if(box)box.style.display=has?"none":"block";
  let node=document.getElementById("dndCartItems");if(node)node.remove();
  const bar=document.getElementById("dndCartBar");
- if(bar){bar.hidden=!has;const label=bar.querySelector("[data-cart-bar-label]");if(label)label.textContent=count+" item"+(count===1?"":"s")+" · View basket";}
+ if(bar){bar.hidden=!has;bar.onclick=()=>dndShowScreen("orders");const label=bar.querySelector("[data-cart-bar-label]");if(label)label.textContent=count+" item"+(count===1?"":"s")+" · View basket";}
  if(panels&&has){
   node=document.createElement("div");node.id="dndCartItems";node.className="dnd-cart-list";
   const type=basketOrderType||"retail";
