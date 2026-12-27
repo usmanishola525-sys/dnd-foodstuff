@@ -66,7 +66,7 @@ AS $$
         extensions.digest(coalesce(p_tracking_token,''),'sha256'),'hex'
       )
   );
-$;
+$$;
 REVOKE ALL ON FUNCTION public.can_view_order_receipt(uuid,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.can_view_order_receipt(uuid,text) TO anon,authenticated;
 
