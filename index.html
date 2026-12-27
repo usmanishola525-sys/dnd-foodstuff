@@ -102,14 +102,14 @@ async function suggestDeliveryAddresses(query){
   addressSuggestItems=(data.features||[]).filter(f=>f.geometry?.coordinates?.length===2).map(f=>({...addressFeatureLabel(f),coordinates:f.geometry.coordinates}));
   if(!addressSuggestItems.length){addressSuggestions.innerHTML='<div class="address-suggestion-status">No close match yet. Add a street, estate, school, market or another nearby landmark.</div>';return;}
   addressSuggestions.innerHTML=addressSuggestItems.map((item,i)=>'<button type="button" class="address-suggestion" role="option" data-address-option="'+i+'"><strong>'+escapeStore(item.primary)+'</strong><small>'+escapeStore(item.detail||'Ado-Ekiti area')+'</small></button>').join('');
-  addressSuggestions.querySelectorAll('[data-address-option]').forEach(button=>button.addEventListener('click',()=>{
+  addressSuggestions.querySelectorAll('[data-address-option]').forEach(button=>{button.addEventListener('pointerdown',e=>e.preventDefault());button.addEventListener('click',()=>{
    const item=addressSuggestItems[Number(button.dataset.addressOption)];
    if(!item)return;
    addressInput.value=item.full+', Ado-Ekiti, Ekiti State';
    closeAddressSuggestions();
    deliveryDistanceKm=null;deliveryQuoteStatus='Address selected. Calculating delivery fee…';update();
    calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));
-  }));
+  });});
  }catch(error){if(error.name!=='AbortError')addressSuggestions.innerHTML='<div class="address-suggestion-status">Could not load suggestions. You can still enter the full address manually.</div>';}
 }
 addressInput.addEventListener('input',()=>{
@@ -119,12 +119,7 @@ addressInput.addEventListener('input',()=>{
  if(q.length<3){closeAddressSuggestions();return;}
  addressSuggestTimer=setTimeout(()=>suggestDeliveryAddresses(q),450);
 });
-addressInput.addEventListener('blur',()=>{
- setTimeout(()=>{
-  if(!addressSuggestions.contains(document.activeElement))closeAddressSuggestions();
-  calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));
- },180);
-});
+addressInput.addEventListener('blur',()=>{setTimeout(()=>{if(!addressSuggestions.contains(document.activeElement))closeAddressSuggestions();},180);});
 addressInput.addEventListener('focus',()=>{const q=addressInput.value.trim();if(q.length>=3)suggestDeliveryAddresses(q);});
 
 document.getElementById('address').addEventListener('blur',()=>{calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));});document.getElementById('address').addEventListener('input',()=>{deliveryDistanceKm=null;deliveryQuoteStatus='Address changed. Tap outside the address field to recalculate delivery.';storeDeliveryFee=400;update();});
