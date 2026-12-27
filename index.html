@@ -63,6 +63,9 @@ header{background:#ffffffed;border-bottom-color:#e7eaf2}
 .ad-promo{display:none!important}
 footer{background:linear-gradient(120deg,#121d39,#103e35)}
 @media(max-width:560px){.prices{grid-template-columns:1fr 1fr}.prices>div{padding:8px}.prices b{font-size:12px}}
+
+/* Delivery address autocomplete */
+.address-autocomplete{position:relative}.address-autocomplete textarea{display:block;resize:vertical;min-height:58px}.address-hint{margin:6px 2px 10px;color:#718078;font-size:11px;line-height:1.5}.address-suggestions{position:absolute;z-index:80;top:calc(100% + 5px);left:0;right:0;max-height:250px;overflow:auto;background:#fff;border:1px solid #dfe7df;border-radius:14px;box-shadow:0 14px 34px #142c1b20;padding:5px}.address-suggestions[hidden]{display:none}.address-suggestion{display:block;width:100%;text-align:left;border:0;border-radius:9px;background:#fff;padding:10px 12px;color:#1d3025;font-size:12px;line-height:1.45}.address-suggestion:hover,.address-suggestion:focus{background:#edf5ed;outline:none}.address-suggestion strong{display:block;color:#145b3c;font-size:13px}.address-suggestion small{display:block;color:#718078;margin-top:2px}.address-suggestion-status{padding:11px 12px;color:#748078;font-size:12px}
 </style></head><body>
 <div class="topline"><div class="shell"><span><strong>FRESH • QUALITY • TRUST</strong> &nbsp; Food essentials for homes and businesses</span><span>Serving Ado-Ekiti and beyond</span></div></div>
 <header><div class="shell nav"><a class="brand" href="#"><span class="brandmark">DND</span><span>DND FOODSTUFF & PALM OIL<small>DREAMS NEVER DIE · MULTIPURPOSE COMPANY LTD.</small></span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#location">Our location</a><a href="#contact">Contact</a></nav><div class="navactions"><a class="btn" href="#shop">Shop now <span>↗</span></a><a class="iconbtn" href="admin.html" aria-label="Owner dashboard">Owner</a></div></div></header>
@@ -75,11 +78,55 @@ footer{background:linear-gradient(120deg,#121d39,#103e35)}
 <footer><div class="shell"><div class="footer-grid"><div><a class="brand" href="#" style="color:white"><span class="brandmark">DND</span><span style="color:white">DND FOODSTUFF & PALM OIL<small style="color:#a9bcae">DREAMS NEVER DIE</small></span></a><p>Quality foodstuff and palm oil for homes, retailers and businesses.</p></div><div><h4>Explore</h4><p><a href="#shop">Shop products</a></p><p><a href="#how">How to order</a></p><p><a href="#location">Our location</a></p></div><div><h4>Contact</h4><p>Ado-Ekiti, Ekiti State, Nigeria</p><p><a href="tel:+2349132832020">Call +234 913 283 2020</a></p><p><a href="mailto:dndmultipurposecompanylimited@gmail.com">Email DND</a></p></div></div><div class="footer-bottom">© <span id="year"></span> DND Foodstuff & Palm Oil · A business of DND Multipurpose Company Ltd.</div></div></footer>
 <button class="btn cart-fab" onclick="openCart()">Basket · <span id="count">0</span></button><button class="btn chat-fab" onclick="toggleWebChat()">Message DND</button>
 <section class="chat-panel" id="webChatPanel" aria-label="DND customer support chat"><div class="chat-head"><div><h3>Chat with DND</h3><small>Customer support · Ado-Ekiti</small></div><div class="chat-actions"><a class="chat-icon" href="tel:+2349132832020" aria-label="Call DND">☎</a><button class="chat-icon" id="chatExpand" onclick="toggleChatSize()" aria-label="Expand chat">⛶</button><button class="chat-icon" onclick="toggleWebChat()" aria-label="Close chat">×</button></div></div><div class="chat-body"><div style="display:flex;gap:7px"><input id="chatName" aria-label="Your name" placeholder="Your name (optional)"><input id="chatPhone" aria-label="Phone number" placeholder="Phone (optional)"></div><div id="chatMessages" class="chat-messages">Welcome to DND. How can we help you today?</div><div class="chat-compose"><textarea id="chatText" rows="1" placeholder="Write a message…" aria-label="Write a message"></textarea><button class="btn" onclick="sendWebsiteMessage()">Send ↗</button></div></div></section>
-<div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeCart()">×</button><h2>Your basket</h2><div id="items" class="muted">Your basket is empty.</div><form onsubmit="submitOrder(event)"><label class="field">Full name</label><input id="name" autocomplete="name" required><label class="field">Phone number</label><input id="phone" autocomplete="tel" required><label class="field">Full delivery address (include area and nearby landmark)</label><textarea id="address" rows="2" required></textarea><label class="field">Order type</label><select id="orderType"><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select><label class="field">Payment method</label><select id="payment"><option>Bank transfer</option><option>Cash on delivery</option></select><div id="bankDetails" class="bankbox" style="display:none"><b>Bank transfer details</b><p class="muted">Transfer the exact order amount to this account. Your payment will remain pending until our team confirms receipt in the Moniepoint Business app.</p><div id="bankInfo">Bank details will appear here once provided by DND.</div><div class="muted">No receipt upload or WhatsApp message is required. DND will confirm your payment after checking the bank account.</div></div><div id="deliverySummary" class="muted" style="margin:12px 0">Delivery fee: loading…</div><button class="btn" style="width:100%" type="submit">Place order securely</button><p class="muted">We confirm your order and payment directly. Never share your card PIN, password or OTP.</p></form><div id="orderSuccess" style="display:none" class="bankbox"></div></div></div>
+<div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeCart()">×</button><h2>Your basket</h2><div id="items" class="muted">Your basket is empty.</div><form onsubmit="submitOrder(event)"><label class="field">Full name</label><input id="name" autocomplete="name" required><label class="field">Phone number</label><input id="phone" autocomplete="tel" required><label class="field" for="address">Delivery address</label><div class="address-autocomplete"><textarea id="address" rows="2" required autocomplete="street-address" aria-autocomplete="list" aria-controls="addressSuggestions" placeholder="Start typing your street, area or nearby landmark…"></textarea><div id="addressSuggestions" class="address-suggestions" role="listbox" aria-label="Address suggestions" hidden></div></div><p class="address-hint">Type a few letters to see suggested streets, areas and landmarks around Ado-Ekiti. Choose the closest match, then add house number or extra directions if needed.</p><label class="field">Order type</label><select id="orderType"><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select><label class="field">Payment method</label><select id="payment"><option>Bank transfer</option><option>Cash on delivery</option></select><div id="bankDetails" class="bankbox" style="display:none"><b>Bank transfer details</b><p class="muted">Transfer the exact order amount to this account. Your payment will remain pending until our team confirms receipt in the Moniepoint Business app.</p><div id="bankInfo">Bank details will appear here once provided by DND.</div><div class="muted">No receipt upload or WhatsApp message is required. DND will confirm your payment after checking the bank account.</div></div><div id="deliverySummary" class="muted" style="margin:12px 0">Delivery fee: loading…</div><button class="btn" style="width:100%" type="submit">Place order securely</button><p class="muted">We confirm your order and payment directly. Never share your card PIN, password or OTP.</p></form><div id="orderSuccess" style="display:none" class="bankbox"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 let basket={};let storeDeliveryFee=400;let deliveryDistanceKm=null;let deliveryQuoteStatus="Enter your full delivery address to calculate delivery.";let bankSettings={bank_name:"",bank_account_name:"",bank_account_number:""};let activeFilter="all";document.getElementById('year').textContent=new Date().getFullYear();
 const supabaseClient=window.supabase.createClient(window.DND_SUPABASE_URL,window.DND_SUPABASE_PUBLISHABLE_KEY);const DND_SUPPORT_NUMBER='+2349132832020';
+
+const addressInput=document.getElementById('address');
+const addressSuggestions=document.getElementById('addressSuggestions');
+let addressSuggestTimer=null,addressSuggestController=null,addressSuggestItems=[];
+function closeAddressSuggestions(){addressSuggestions.hidden=true;addressSuggestions.innerHTML='';addressSuggestItems=[];}
+function addressFeatureLabel(p){const x=p.properties||{};const primary=x.name||x.street||x.locality||x.district||x.city||'Suggested location';const parts=[x.housenumber&&x.street?x.housenumber+' '+x.street:(x.street&&x.street!==primary?x.street:''),x.district,x.city||x.locality,x.state].filter(Boolean);return {primary,detail:[...new Set(parts)].join(', '),full:[primary,...parts].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ')};}
+async function suggestDeliveryAddresses(query){
+ if(addressSuggestController)addressSuggestController.abort();
+ addressSuggestController=new AbortController();
+ addressSuggestions.hidden=false;
+ addressSuggestions.innerHTML='<div class="address-suggestion-status">Finding nearby streets and landmarks…</div>';
+ try{
+  const url='https://photon.komoot.io/api/?q='+encodeURIComponent(query)+'&lat=7.62&lon=5.22&limit=6&lang=en';
+  const response=await fetch(url,{signal:addressSuggestController.signal,headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Suggestions unavailable');
+  const data=await response.json();
+  addressSuggestItems=(data.features||[]).filter(f=>f.geometry?.coordinates?.length===2).map(f=>({...addressFeatureLabel(f),coordinates:f.geometry.coordinates}));
+  if(!addressSuggestItems.length){addressSuggestions.innerHTML='<div class="address-suggestion-status">No close match yet. Add a street, estate, school, market or another nearby landmark.</div>';return;}
+  addressSuggestions.innerHTML=addressSuggestItems.map((item,i)=>'<button type="button" class="address-suggestion" role="option" data-address-option="'+i+'"><strong>'+escapeStore(item.primary)+'</strong><small>'+escapeStore(item.detail||'Ado-Ekiti area')+'</small></button>').join('');
+  addressSuggestions.querySelectorAll('[data-address-option]').forEach(button=>button.addEventListener('click',()=>{
+   const item=addressSuggestItems[Number(button.dataset.addressOption)];
+   if(!item)return;
+   addressInput.value=item.full+', Ado-Ekiti, Ekiti State';
+   closeAddressSuggestions();
+   deliveryDistanceKm=null;deliveryQuoteStatus='Address selected. Calculating delivery fee…';update();
+   calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));
+  }));
+ }catch(error){if(error.name!=='AbortError')addressSuggestions.innerHTML='<div class="address-suggestion-status">Could not load suggestions. You can still enter the full address manually.</div>';}
+}
+addressInput.addEventListener('input',()=>{
+ deliveryDistanceKm=null;deliveryQuoteStatus='Address changed. Choose a suggestion or tap outside to calculate delivery.';storeDeliveryFee=400;update();
+ const q=addressInput.value.trim();
+ clearTimeout(addressSuggestTimer);
+ if(q.length<3){closeAddressSuggestions();return;}
+ addressSuggestTimer=setTimeout(()=>suggestDeliveryAddresses(q),450);
+});
+addressInput.addEventListener('blur',()=>{
+ setTimeout(()=>{
+  if(!addressSuggestions.contains(document.activeElement))closeAddressSuggestions();
+  calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));
+ },180);
+});
+addressInput.addEventListener('focus',()=>{const q=addressInput.value.trim();if(q.length>=3)suggestDeliveryAddresses(q);});
+
 document.getElementById('address').addEventListener('blur',()=>{calculateDeliveryQuote().catch(e=>console.warn('Delivery quote:',e.message));});document.getElementById('address').addEventListener('input',()=>{deliveryDistanceKm=null;deliveryQuoteStatus='Address changed. Tap outside the address field to recalculate delivery.';storeDeliveryFee=400;update();});
 function escapeStore(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function add(n){basket[n]=(basket[n]||0)+1;update();}
