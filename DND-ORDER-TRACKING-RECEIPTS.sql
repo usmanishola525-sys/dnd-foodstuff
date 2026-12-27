@@ -1,3 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
+
 -- DND Foodstuff: secure customer order tracking and private payment-receipt uploads.
 -- Run once in Supabase SQL Editor after the existing DND order/delivery migrations.
 -- Receipt screening is limited to file checks and admin review; only Moniepoint confirms payment.
