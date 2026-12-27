@@ -29,12 +29,74 @@ tbody tr:hover{background:#fffaf0}
 #chatThreads>div{border-color:#e7dfd0!important;background:linear-gradient(135deg,#fff,#fffaf1)!important}
 a{color:var(--clay)}
 @media(max-width:760px){.wrap{margin:16px auto;padding:0 13px}.box{padding:17px;border-radius:13px}.card{border-radius:12px;padding:16px}.card strong{font-size:24px}.top{align-items:center}.top .admin-brand-logo{width:min(100%,270px)}.login{margin:25px auto;padding:22px}}
+
+/* DND admin dashboard — responsive operations console */
+:root{--ink:#17251e;--deep:#0c2e21;--forest:#15563f;--gold:#edc84e;--clay:#8d6b2d;--paper:#f5f7f4;--white:#fff;--muted:#78827c;--line:#e5ebe6;--shadow:0 8px 28px rgba(15,45,31,.055)}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:#f4f7f4;color:var(--ink);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{min-height:82px;padding:13px max(22px,calc((100vw - 1280px)/2));background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 16px #102c1b08}
+.top .admin-brand-logo{width:min(100%,300px);max-height:65px}
+.top>div>div{font-size:12px;color:#7a847e}
+#app.wrap{width:min(1280px,calc(100% - 48px));margin:25px auto 70px}
+.notice{border:1px solid #e8dfc2;background:#fff9e9;color:#68552a;border-radius:12px;padding:12px 16px;font-size:12px}
+.admin-nav{position:sticky;top:0;z-index:15;display:flex;gap:7px;overflow-x:auto;padding:12px 0;background:rgba(244,247,244,.94);backdrop-filter:blur(12px);scrollbar-width:none}
+.admin-nav::-webkit-scrollbar{display:none}
+.admin-nav a{flex:0 0 auto;padding:9px 14px;border:1px solid #e1e8e2;border-radius:30px;background:#fff;color:#42554a;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+.admin-nav a:first-child,.admin-nav a:hover{background:#15563f;border-color:#15563f;color:#fff}
+#overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;box-shadow:var(--shadow)}
+.card small{font-size:11px;font-weight:650;letter-spacing:.15px;text-transform:none;color:#718078}
+.card strong{font:700 30px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#153e2d;margin-top:9px}
+.box{margin:16px 0;padding:22px 24px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow);scroll-margin-top:115px}
+.box h2{font:700 20px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.35px;color:#173c2c;margin:0 0 7px}
+.box>p{font-size:12px;color:#737f77;line-height:1.6}
+.btn{background:#15563f;border:1px solid #15563f;border-radius:9px;padding:10px 15px;min-height:40px;font:650 12px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:none}
+.btn:hover{background:#0e3f2d;border-color:#0e3f2d;transform:none;box-shadow:none}
+.btn.secondary{background:#f5f8f5;color:#244b38;border-color:#dce7df}
+.box input,.box select,.box textarea{min-height:43px;border:1px solid #dfe7e1;border-radius:9px;padding:11px 12px;font:13px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.field{font-size:12px;font-weight:650;color:#42554a}
+.row{gap:12px}
+.box>div[style*="overflow-x"]{border:1px solid #e7ede8;border-radius:12px;overflow:auto}
+table{min-width:900px;border-collapse:separate;border-spacing:0;font-size:12px}
+th{position:sticky;top:0;background:#f3f7f3;color:#486153;font-size:10px;font-weight:700;letter-spacing:.25px;text-transform:none;padding:13px 12px}
+td{padding:13px 12px;border-bottom:1px solid #edf1ed;line-height:1.5}
+tbody tr:hover{background:#f8fbf8}
+td select{min-width:120px;max-width:150px;padding:8px!important;font-size:11px!important}
+#chatThreads>div{border:1px solid #e6ece7!important;border-radius:13px!important;background:#fbfdfb!important;padding:16px!important;margin:12px 0!important}
+#chatThreads p{font-size:12px;line-height:1.55}
+#login{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 18px 50px #0f2d1f12}
+#login h2{font:700 25px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#logout{border-radius:30px}
+@media(max-width:760px){
+ #app.wrap{width:100%;margin:13px auto 48px;padding:0 13px}
+ .top{padding:12px 14px;min-height:68px;gap:9px}
+ .top .admin-brand-logo{width:min(100%,220px);max-height:54px}
+ .top>div>div{font-size:10px}
+ .admin-nav{margin:0 -13px;padding:10px 13px;top:0;gap:6px}
+ .admin-nav a{padding:9px 12px;font-size:11px}
+ #overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+ #overview .card{padding:14px;border-radius:13px}
+ #overview .card:last-child{grid-column:1/-1}
+ .card strong{font-size:24px}
+ .box{padding:17px 15px;margin:12px 0;border-radius:14px}
+ .box h2{font-size:18px}
+ .box>p{font-size:11px}
+ .row{gap:9px}
+ .row>*{flex:1 1 100%}
+ .btn{font-size:12px}
+ table{min-width:850px}
+ th,td{padding:11px 9px}
+ .notice{font-size:11px;padding:11px 12px}
+}
+@media(max-width:390px){#overview{grid-template-columns:1fr 1fr}.card strong{font-size:21px}}
 </style></head><body>
 <div class="top"><div><img class="admin-brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"><div>Private owner dashboard · DND Multipurpose Company Ltd.</div></div><button id="logout" class="btn secondary" style="display:none">Sign out</button></div>
 <div id="login" class="box login"><h2>Owner sign in</h2><p class="muted">Sign in with the Gmail account registered in DND-Foodstuff Supabase Authentication.</p><label class="field" for="email">Email</label><input id="email" type="email" autocomplete="username" style="width:100%"><label class="field" for="password">Password</label><input id="password" type="password" autocomplete="current-password" style="width:100%"><p><button id="signin" class="btn">Sign in</button></p><div id="loginMsg" class="muted" role="status"></div></div>
-<div id="app" class="wrap"><div class="notice">Owner-only access is checked against the <code>admin_users</code> table. Keep your Supabase secret key and database password private.</div><div class="cards"><div class="card"><small>Products in catalogue</small><strong id="productCount">—</strong></div><div class="card"><small>Orders received</small><strong id="orderCount">—</strong></div><div class="card"><small>Inventory</small><strong>Product stock</strong></div></div><div class="box"><h2>Website traffic & insights</h2><p class="muted">Visitor figures become available after you run the analytics SQL migration in Supabase.</p><div class="cards"><div class="card"><small>Total recorded visits</small><strong id="visitTotal">—</strong></div><div class="card"><small>Visits in last 7 days</small><strong id="visitWeek">—</strong></div></div><p id="analyticsMsg" class="muted"></p></div><div class="box"><h2>Delivery pricing</h2><p class="muted">Local delivery is calculated from Oshekita, Ado-Ekiti using road distance: ₦300 base + ₦60/km, with a ₦400 minimum. Automatic local quotes cover up to 100 km. Nationwide and international destinations outside this range need a separate shipping quote from DND.</p><div class="row"><div class="row"><input value="₦300 base + ₦60/km" readonly><input value="₦400 minimum" readonly></div></div><p id="deliveryMsg" class="muted"></p></div><div class="box"><h2>Bank transfer details</h2><p class="muted">These Moniepoint Business account details appear at checkout. Customers see payments as pending until you verify the incoming transfer in your Moniepoint app and approve it here.</p><div class="row"><input id="bankName" placeholder="Bank name"><input id="bankAccountName" placeholder="Account name"><input id="bankAccountNumber" inputmode="numeric" maxlength="20" placeholder="Account number"></div><p><button id="saveBankDetails" class="btn">Save bank details</button> <span id="bankMsg" class="muted"></span></p></div><div class="box"><h2>Customer orders</h2><p class="muted">Review uploaded transfer receipts, then check your Moniepoint Business account. Receipt images are supporting evidence only; approve payment only after the money has arrived.</p><div style="overflow-x:auto"><table><thead><tr><th>Received</th><th>Customer</th><th>Delivery address</th><th>Items</th><th>Payment</th><th>Payment check</th><th>Delivery</th><th>Order status</th><th>Update</th></tr></thead><tbody id="orders"><tr><td colspan="9">Run DND-ORDERS-MIGRATION.sql in Supabase to enable order management.</td></tr></tbody></table></div></div>
-<div class="box"><h2>Add a product</h2><div class="row"><input id="pname" placeholder="Product name"><input id="pcat" placeholder="Category"><input id="punit" placeholder="Unit (litres, kegs, bags, kg)" value="piece"></div><div class="row" style="margin-top:10px"><input id="pretail" type="number" min="0" step="0.01" placeholder="Retail price (₦)"><input id="pwholesale" type="number" min="0" step="0.01" placeholder="Wholesale price (₦)"><input id="pstock" type="number" min="0" step="0.01" placeholder="Opening stock"><input id="pimage" type="file" accept="image/*"></div><p><button id="addProduct" class="btn">Save product</button> <span id="productMsg" class="muted" role="status"></span></p></div>
-<div class="box"><h2>Website customer chat</h2><p class="muted">Messages sent through the website appear here. Reply to customers from this dashboard.</p><div id="chatThreads">Loading messages…</div></div><div class="box"><h2>Product catalogue</h2><div style="overflow-x:auto"><table><thead><tr><th>Product / photo</th><th>Category</th><th>Unit</th><th>Retail price</th><th>Wholesale price</th><th>Stock</th><th>Manage</th></tr></thead><tbody id="products"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
+<div id="app" class="wrap"><div class="notice">Owner-only access is checked against the <code>admin_users</code> table. Keep your Supabase secret key and database password private.</div><nav class="admin-nav" aria-label="Dashboard sections">
+<a href="#overview">Overview</a><a href="#orders-section">Orders & receipts</a><a href="#products-section">Products</a><a href="#chat-section">Customer chat</a><a href="#bank-section">Bank details</a><a href="#delivery-section">Delivery</a><a href="#analytics-section">Analytics</a>
+</nav><div class="cards" id="overview"><div class="card"><small>Products in catalogue</small><strong id="productCount">—</strong></div><div class="card"><small>Orders received</small><strong id="orderCount">—</strong></div><div class="card"><small>Inventory</small><strong>Product stock</strong></div></div><div class="box" id="analytics-section"><h2>Website traffic & insights</h2><p class="muted">Visitor figures become available after you run the analytics SQL migration in Supabase.</p><div class="cards"><div class="card"><small>Total recorded visits</small><strong id="visitTotal">—</strong></div><div class="card"><small>Visits in last 7 days</small><strong id="visitWeek">—</strong></div></div><p id="analyticsMsg" class="muted"></p></div><div class="box" id="delivery-section"><h2>Delivery pricing</h2><p class="muted">Local delivery is calculated from Oshekita, Ado-Ekiti using road distance: ₦300 base + ₦60/km, with a ₦400 minimum. Automatic local quotes cover up to 100 km. Nationwide and international destinations outside this range need a separate shipping quote from DND.</p><div class="row"><div class="row"><input value="₦300 base + ₦60/km" readonly><input value="₦400 minimum" readonly></div></div><p id="deliveryMsg" class="muted"></p></div><div class="box" id="bank-section"><h2>Bank transfer details</h2><p class="muted">These Moniepoint Business account details appear at checkout. Customers see payments as pending until you verify the incoming transfer in your Moniepoint app and approve it here.</p><div class="row"><input id="bankName" placeholder="Bank name"><input id="bankAccountName" placeholder="Account name"><input id="bankAccountNumber" inputmode="numeric" maxlength="20" placeholder="Account number"></div><p><button id="saveBankDetails" class="btn">Save bank details</button> <span id="bankMsg" class="muted"></span></p></div><div class="box" id="orders-section"><h2>Customer orders</h2><p class="muted">Review uploaded transfer receipts, then check your Moniepoint Business account. Receipt images are supporting evidence only; approve payment only after the money has arrived.</p><div style="overflow-x:auto"><table><thead><tr><th>Received</th><th>Customer</th><th>Delivery address</th><th>Items</th><th>Payment</th><th>Payment check</th><th>Delivery</th><th>Order status</th><th>Update</th></tr></thead><tbody id="orders"><tr><td colspan="9">Run DND-ORDERS-MIGRATION.sql in Supabase to enable order management.</td></tr></tbody></table></div></div>
+<div class="box" id="add-product-section"><h2>Add a product</h2><div class="row"><input id="pname" placeholder="Product name"><input id="pcat" placeholder="Category"><input id="punit" placeholder="Unit (litres, kegs, bags, kg)" value="piece"></div><div class="row" style="margin-top:10px"><input id="pretail" type="number" min="0" step="0.01" placeholder="Retail price (₦)"><input id="pwholesale" type="number" min="0" step="0.01" placeholder="Wholesale price (₦)"><input id="pstock" type="number" min="0" step="0.01" placeholder="Opening stock"><input id="pimage" type="file" accept="image/*"></div><p><button id="addProduct" class="btn">Save product</button> <span id="productMsg" class="muted" role="status"></span></p></div>
+<div class="box" id="chat-section"><h2>Website customer chat</h2><p class="muted">Messages sent through the website appear here. Reply to customers from this dashboard.</p><div id="chatThreads">Loading messages…</div></div><div class="box" id="products-section"><h2>Product catalogue</h2><div style="overflow-x:auto"><table><thead><tr><th>Product / photo</th><th>Category</th><th>Unit</th><th>Retail price</th><th>Wholesale price</th><th>Stock</th><th>Manage</th></tr></thead><tbody id="products"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
 <p><a href="index.html">← Customer website</a></p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
