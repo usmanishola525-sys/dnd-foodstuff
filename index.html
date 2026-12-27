@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><meta name="description" content="Shop quality foodstuff, palm oil and wholesale essentials from DND Foodstuff & Palm Oil, Nigeria."><title>DND Foodstuff & Palm Oil | Dreams Never Die</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><meta name="description" content="Shop quality foodstuff, palm oil and wholesale essentials from DND Foodstuff & Palm Oil, Nigeria."><title>DND Foodstuff & Palm Oil | Dreams Never Die</title>
 
 <link rel="preconnect" href="https://palatmcjvrgtkgtmdkdo.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://photon.komoot.io"><link rel="preconnect" href="https://router.project-osrm.org"><style>:root{--ink:#123b2b;--deep:#092719;--forest:#123b2b;--gold:#e0b323;--clay:#a97912;--paper:#fbf8ef;--white:#fff;--muted:#6f766f;--line:#e6e2d5;--shadow:0 16px 42px rgba(18,59,43,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}.shell{width:min(1200px,calc(100% - 48px));margin:auto}
@@ -433,7 +433,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
  body[data-dnd-screen] .dnd-topbar,body[data-dnd-screen] header{display:none!important}
  body[data-dnd-screen] main{padding-top:0!important;padding-bottom:100px!important}
  body[data-dnd-screen] .dnd-mobile-dock{display:grid}
- body[data-dnd-screen]:not([data-dnd-screen="home"]) .dnd-app-location{display:none!important}
+ body[data-dnd-screen] .dnd-app-location{display:flex!important}
  .dnd-app-location{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#fff;color:#68736e;font-size:13px}
  .dnd-app-location input{border:0;outline:0;min-width:0;flex:1;font:600 13px "Nunito";color:#34483d;background:transparent}
  .dnd-app-location button{border:0;border-radius:22px;background:#0c503b;color:#fff;padding:10px 14px;font:800 12px "Nunito"}
@@ -504,6 +504,121 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
  body[data-dnd-screen="orders"] .map-explorer .field{font:800 13px "Nunito"}
  body[data-dnd-screen] .section h2,body[data-dnd-screen] .section h3{font-family:"Nunito",sans-serif}
 }
+
+/* DND customer app refresh — friendly rounded type and reference-led screens */
+:root{--ink:#123f32;--deep:#083d2d;--forest:#0b674b;--gold:#f4c84b;--paper:#fff;--muted:#8b9290;--line:#edf0ee;--shadow:0 5px 22px rgba(15,45,35,.07)}
+html,body{font-family:"Nunito Sans","Nunito",Arial,sans-serif!important;background:#fff!important;color:#171b19}
+body[data-dnd-screen] main{background:#fff}
+body[data-dnd-screen] *{font-family:"Nunito Sans","Nunito",Arial,sans-serif}
+body[data-dnd-screen] h1,body[data-dnd-screen] h2,body[data-dnd-screen] h3,body[data-dnd-screen] h4,
+body[data-dnd-screen] .product-info h3,body[data-dnd-screen] .band h2,body[data-dnd-screen] .section h2,
+body[data-dnd-screen] .panel h2,body[data-dnd-screen] .dnd-orders-head h2{font-family:"Nunito Sans","Nunito",Arial,sans-serif!important;letter-spacing:-.55px;font-weight:800}
+body[data-dnd-screen] .dnd-app-location{position:sticky;top:0;z-index:35;min-height:68px;padding:12px 18px;border-bottom:1px solid #f0f1ef;background:#fff;box-shadow:0 2px 10px #00000005}
+body[data-dnd-screen] .dnd-app-location>span{font-size:17px}
+body[data-dnd-screen] .dnd-app-location input{font:600 14px "Nunito Sans",sans-serif;color:#68716d}
+body[data-dnd-screen] .dnd-app-location button{border-radius:25px;background:#075b43;padding:10px 17px;font:800 12px "Nunito Sans",sans-serif}
+body[data-dnd-screen] .dnd-mobile-dock{height:76px;width:calc(100% - 34px);max-width:470px;border-radius:40px;box-shadow:0 6px 26px #182a211c;border-color:#e9ece9}
+body[data-dnd-screen] .dock-item{font:700 12px/1.15 "Nunito Sans",sans-serif;color:#999}
+body[data-dnd-screen] .dock-item.active{color:#111}
+body[data-dnd-screen] .dock-item.active .dock-icon{color:#075b43}
+body[data-dnd-screen] .dock-item .dock-icon{font-size:25px}
+body[data-dnd-screen] main{padding-bottom:112px!important}
+body[data-dnd-screen] .section{padding-top:28px;padding-bottom:28px}
+body[data-dnd-screen] .section-head{margin-bottom:18px}
+body[data-dnd-screen] .section h2{font-size:25px}
+body[data-dnd-screen] .sub{font-size:13px;line-height:1.55;color:#777f7b}
+body[data-dnd-screen="home"] .dnd-app-location{position:relative}
+body[data-dnd-screen="home"] #home{padding:14px 16px 0}
+body[data-dnd-screen="home"] .hero-backdrop{min-height:205px;border-radius:15px;overflow:hidden;background-position:center;background-size:cover}
+body[data-dnd-screen="home"] .hero-copy-wrap{padding:20px 17px}
+body[data-dnd-screen="home"] .hero-gold-pill{font-size:10px;padding:6px 11px}
+body[data-dnd-screen="home"] .hero h1{font:900 clamp(29px,8vw,38px)/1.03 "Nunito Sans",sans-serif!important;letter-spacing:-1px;margin:11px 0 7px;max-width:270px}
+body[data-dnd-screen="home"] .hero-copy{font:700 12px/1.4 "Nunito Sans",sans-serif;color:#fff;max-width:270px}
+body[data-dnd-screen="home"] .hero-cta{margin:12px 0 0}
+body[data-dnd-screen="home"] .hero-cta .btn{width:auto;min-height:38px;border-radius:22px;padding:9px 22px;font:800 12px "Nunito Sans",sans-serif}
+body[data-dnd-screen="home"] .dnd-benefits{width:calc(100% - 32px);margin:10px auto 8px;border-radius:13px;padding:12px 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:#083c2b}
+body[data-dnd-screen="home"] .dnd-benefits>div{font-size:17px;display:flex;align-items:center;gap:8px}
+body[data-dnd-screen="home"] .dnd-benefits span{font:800 10px/1.25 "Nunito Sans",sans-serif;color:#fff}
+body[data-dnd-screen="home"] #shop{padding:24px 0 20px}
+body[data-dnd-screen="home"] #shop .section-head{padding:0 18px}
+body[data-dnd-screen="home"] #shop .section-head h2{font:900 24px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="home"] #shop .section-head .kicker,
+body[data-dnd-screen="home"] #shop .section-head .pill{display:none}
+body[data-dnd-screen="home"] #shop .sub{font-size:12px}
+body[data-dnd-screen="home"] #shop .product-grid{padding:0 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+body[data-dnd-screen="home"] #shop .product{border:1px solid #edf0ee;border-radius:15px;box-shadow:0 2px 9px #00000008}
+body[data-dnd-screen="home"] #shop .product-photo{height:128px;background:#f6f7f5}
+body[data-dnd-screen="home"] #shop .product-info{padding:11px}
+body[data-dnd-screen="home"] #shop .product-info h3{font:800 14px "Nunito Sans",sans-serif!important;color:#171b19}
+body[data-dnd-screen="home"] #shop .prices>div{background:#f7faf8;border:0;padding:7px}
+body[data-dnd-screen="home"] #shop .prices b{font-size:12px;color:#111}
+body[data-dnd-screen="home"] #shop .addbtn{border-radius:22px;background:#075b43;font:800 11px "Nunito Sans",sans-serif}
+body[data-dnd-screen="home"] #about,body[data-dnd-screen="home"] #location,body[data-dnd-screen="home"] .dnd-promise-section{padding:12px 16px}
+body[data-dnd-screen="home"] .dnd-promo{border-radius:15px;min-height:155px}
+body[data-dnd-screen="home"] .coverage-layout{gap:12px}
+body[data-dnd-screen="home"] .coverage-photo,body[data-dnd-screen="home"] .coverage-map{border-radius:15px;overflow:hidden}
+body[data-dnd-screen="search"] #shop{padding:22px 0 35px}
+body[data-dnd-screen="search"] #shop .section-head{padding:0 20px;margin-bottom:17px}
+body[data-dnd-screen="search"] #shop .section-head h2{font:900 25px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="search"] #shop .section-head .sub{display:none}
+body[data-dnd-screen="search"] #shop .dnd-search-extras{padding:0 20px 16px}
+body[data-dnd-screen="search"] #shop .dnd-search-extras h3{font:800 18px "Nunito Sans",sans-serif;margin:18px 0 10px}
+body[data-dnd-screen="search"] #shop .dnd-chip{border:1px solid #e7eae8;border-radius:24px;background:#fff;font:700 13px "Nunito Sans",sans-serif}
+body[data-dnd-screen="search"] #shop .dnd-categories{padding:0 20px 18px}
+body[data-dnd-screen="search"] #shop .dnd-category{border-radius:15px;font:800 13px "Nunito Sans",sans-serif;color:#151a17}
+body[data-dnd-screen="search"] #shop .catalog-tools{padding:0 20px;margin-bottom:17px}
+body[data-dnd-screen="search"] #shop .catalog-tools .search{height:58px;border:0;border-radius:17px;background:#f2f5f3;font:600 15px "Nunito Sans",sans-serif}
+body[data-dnd-screen="search"] #shop .filter{border-radius:22px;font:800 11px "Nunito Sans",sans-serif}
+body[data-dnd-screen="search"] #shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px;gap:13px}
+body[data-dnd-screen="search"] #shop .product{border:0;box-shadow:none}
+body[data-dnd-screen="search"] #shop .product-photo{height:155px;border-radius:13px}
+body[data-dnd-screen="search"] #shop .product-info{padding:9px 2px}
+body[data-dnd-screen="search"] #shop .product-info h3{font:800 15px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="search"] #shop .prices{display:block}
+body[data-dnd-screen="search"] #shop .prices>div{background:transparent;border:0;padding:2px 0}
+body[data-dnd-screen="search"] #shop .prices small{display:none}
+body[data-dnd-screen="search"] #shop .prices b{font:800 15px "Nunito Sans",sans-serif;color:#111}
+body[data-dnd-screen="search"] #shop .addbtn{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;font-size:0;position:relative}
+body[data-dnd-screen="search"] #shop .addbtn:after{content:"+";font:700 25px "Nunito Sans",sans-serif;color:#075b43}
+body[data-dnd-screen="search"] #shop .addbtn{background:#d4f6e9;color:#075b43}
+body[data-dnd-screen="support"] #contact{padding:0 0 35px!important;background:#fff}
+body[data-dnd-screen="support"] #contact .shell{width:100%;padding:0 18px}
+body[data-dnd-screen="support"] #contact .dnd-help-title{font:700 17px "Nunito Sans",sans-serif;color:#9a9f9c;margin:26px 0 14px}
+body[data-dnd-screen="support"] #contact .dnd-help-card{border:1px solid #c9eee1;border-radius:13px;margin-bottom:18px}
+body[data-dnd-screen="support"] #contact .dnd-help-card h3{background:#d2f5e8;color:#075b43;font:800 16px "Nunito Sans",sans-serif;padding:17px}
+body[data-dnd-screen="support"] #contact .dnd-help-card details{padding:18px 16px;border-top:1px solid #edf0ee;font:600 14px "Nunito Sans",sans-serif;color:#161a18}
+body[data-dnd-screen="support"] #contact .dnd-help-card details p{font:500 13px/1.55 "Nunito Sans",sans-serif;color:#737b77}
+body[data-dnd-screen="support"] #contact .dnd-support-strip{background:#f2f6f4;border:1px solid #e4ece8;border-radius:14px;padding:18px;min-height:88px;font:600 14px/1.45 "Nunito Sans",sans-serif}
+body[data-dnd-screen="support"] #contact .contact-band{display:none!important}
+body[data-dnd-screen="support"] #contact .dnd-help-card details summary{cursor:pointer;list-style-position:inside}
+body[data-dnd-screen="profile"] #profile{padding:0 0 30px;background:#fff}
+body[data-dnd-screen="profile"] .dnd-profile-top{background:#fff8f5;padding:26px 20px}
+body[data-dnd-screen="profile"] .dnd-avatar{background:#f05b3d;border-radius:25px;color:#ffce27}
+body[data-dnd-screen="profile"] .dnd-profile-top h2{font:900 23px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="profile"] .dnd-profile-group h3{font:800 16px "Nunito Sans",sans-serif;background:#f2f3f2}
+body[data-dnd-screen="profile"] .dnd-profile-link{font:600 15px "Nunito Sans",sans-serif;padding:19px 20px}
+body[data-dnd-screen="orders"] #track-order{padding:0 0 30px;background:#fff}
+body[data-dnd-screen="orders"] .dnd-orders-head{background:#ffe59a}
+body[data-dnd-screen="orders"] .dnd-orders-head h2{font:900 29px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="orders"] .dnd-order-tabs button{font:800 15px "Nunito Sans",sans-serif}
+body[data-dnd-screen="orders"] .dnd-order-tabs button.active{background:#ffe59a}
+body[data-dnd-screen="orders"] .dnd-orders-history{font:700 15px "Nunito Sans",sans-serif;border-radius:14px}
+body[data-dnd-screen="orders"] #dndCartEmpty h3{font:900 22px "Nunito Sans",sans-serif!important}
+body[data-dnd-screen="orders"] #dndCartEmpty p{font:500 14px "Nunito Sans",sans-serif;color:#999}
+body[data-dnd-screen="orders"] .map-explorer{border:1px solid #edf0ee;border-radius:15px;padding:16px}
+body[data-dnd-screen="orders"] .map-explorer .search{border:0;background:#f3f5f4;border-radius:12px}
+body[data-dnd-screen] .btn{font-family:"Nunito Sans",sans-serif;border-radius:24px}
+@media(max-width:680px){
+ body[data-dnd-screen] .dnd-app-location{top:0}
+ body[data-dnd-screen="home"] #home{padding-top:12px}
+ body[data-dnd-screen="home"] .hero-backdrop{min-height:205px}
+ body[data-dnd-screen="home"] .dnd-promo-grid{grid-template-columns:1fr}
+ body[data-dnd-screen="home"] .coverage-layout{grid-template-columns:1fr}
+ body[data-dnd-screen="home"] .promise-grid{grid-template-columns:1fr}
+ body[data-dnd-screen="search"] #shop .product-photo{height:145px}
+ body[data-dnd-screen="orders"] .dnd-order-tabs{margin-top:-55px}
+}
+
 </style></head><body data-dnd-screen="home">
 <div class="dnd-topbar"><div class="shell"><span>🛡 Trusted &amp; Reliable</span><span>🚚 Fast Delivery Nationwide &amp; Worldwide</span><a href="mailto:usmanishola525@gmail.com">✉ usmanishola525@gmail.com</a><a href="tel:+2349132832020">☎ 09132832020</a></div></div><header><div class="shell nav"><a class="brand" href="#" aria-label="DND Foodstuff and Palm Oil home"><img class="brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"></a><nav class="navlinks" aria-label="Main navigation"><a class="nav-home" href="#">⌂ Home</a><a href="#shop">Products⌄</a><a href="#about">About Us</a><a href="#location">Delivery</a><a href="#contact">Contact</a></nav><div class="navactions"><input class="nav-search" id="navProductSearch" type="search" placeholder="Search products…" aria-label="Search products"><button class="iconbtn" type="button" onclick="openCart()" aria-label="Open basket">🛒 <span id="navCount">0</span></button><a class="iconbtn owner-link" href="admin.html" aria-label="Owner dashboard">Owner</a></div></div></header>
 
@@ -512,14 +627,14 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 
 
 <section class="section dnd-profile-section" id="profile"><div class="shell"><div class="section-head"><div><div class="kicker">YOUR ACCOUNT</div><h2>Your Profile</h2><p class="sub">Sign in to keep your details and orders in one place.</p></div></div><div class="dnd-profile-top"><div class="dnd-avatar">👤</div><h2 id="dndProfileName">Welcome to DND</h2><p>Good food, made easy.</p></div><div class="dnd-profile-group"><h3>Personal</h3><a class="dnd-profile-link" href="#accountPhone">👤 Profile details <span>›</span></a><a class="dnd-profile-link" href="#dndQuickAddress">📍 Delivery address <span>›</span></a><a class="dnd-profile-link" href="#track-order" data-dnd-goto="orders">🧾 Order history <span>›</span></a></div><div class="dnd-profile-group"><h3>Need a hand?</h3><a class="dnd-profile-link" href="#contact" data-dnd-goto="support">🎧 Customer support <span>›</span></a><a class="dnd-profile-link" href="https://wa.me/2349132832020" target="_blank" rel="noopener">💬 Chat with DND <span>›</span></a></div><div class="profile-account-card"><div id="accountSignedOut"><label class="field" for="accountPhone">Mobile number (international format)</label><input class="search" id="accountPhone" type="tel" autocomplete="tel" placeholder="+2348030000000"><button class="btn" id="sendOtpBtn" type="button">Send verification code</button><div id="otpEntry" hidden><label class="field" for="accountOtp">SMS verification code</label><input class="search" id="accountOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter code"><button class="btn" id="verifyOtpBtn" type="button">Verify and sign in</button></div></div><div id="accountSignedIn" hidden><p id="accountIdentity"></p><button class="btn light" id="accountSignOut" type="button">Sign out</button></div><p id="accountMessage" class="muted" aria-live="polite">Phone verification availability depends on DND's configured SMS provider.</p></div><div class="profile-shortcuts"><a href="#location">Delivery coverage</a><a href="#contact">Contact DND</a><a href="#track-order">Track an order</a></div></div></div></section><section class="section" id="contact" style="padding-top:0"><div class="shell"><div class="dnd-help-title">Need help with an order?</div><div class="dnd-help-card"><h3>Browse our Help Centre</h3><details><summary>How do I place an order?</summary><p>Choose your items, add them to your basket and complete the checkout form with your delivery address.</p></details><details><summary>How do I pay?</summary><p>Choose bank transfer at checkout and upload your payment receipt so our team can review it.</p></details><details><summary>How do I track my order?</summary><p>Open Orders and enter the order reference and private tracking key from your order confirmation.</p></details><details><summary>Can I change my delivery address?</summary><p>Yes. Update the address before submitting your order. For an order already placed, contact our team.</p></details></div><div class="dnd-support-strip">🎧 <span>Having trouble with an order or payment? Talk to our support team.</span></div><div class="band contact-band"><div><div class="kicker" style="color:#e8c76b">WE’RE HERE TO HELP</div><h2>Need a hand? We’re here.</h2><p>Questions about an order or delivery? Talk to our team.</p><div class="contact-actions"><a class="btn lime" href="tel:+2349132832020">Call DND · +234 913 283 2020</a><button class="btn light" type="button" onclick="toggleWebChat()">Message our team</button></div></div><div class="contact-mark"><img src="dnd-foodstuff-logo.svg" alt="DND Foodstuff & Palm Oil"></div></div></section><section class="section" id="track-order"><div class="shell"><div class="dnd-orders-head"><h2>Orders</h2></div><div class="dnd-order-tabs"><button type="button" class="active" data-order-tab="cart">My Cart</button><button type="button" data-order-tab="ongoing">Ongoing</button></div><a href="#" class="dnd-orders-history" id="dndOrderHistory">🧺 &nbsp; Order history <span style="float:right">→</span></a><div class="dnd-order-panel" data-order-panel="cart"><div id="dndCartEmpty" style="text-align:center;padding:55px 12px"><div style="font-size:70px;color:#aaa">🛒</div><h3 style="font:900 22px Nunito;margin:15px 0 5px">Your cart is empty!</h3><p style="color:#999">Add items from DND and they’ll show up here.</p><button class="btn" type="button" id="dndExploreProducts">Explore products</button></div></div><div class="dnd-order-panel" data-order-panel="ongoing" hidden><div class="section-head"><div><div class="kicker">YOUR ORDERS</div><h2>Your orders, all in one place.</h2><p class="sub">See where your order is and upload your payment receipt.</p></div></div><div class="map-explorer" style="max-width:760px"><label class="field" for="trackOrderId">Order reference</label><input class="search" id="trackOrderId" placeholder="Paste your order reference"><label class="field" for="trackOrderToken">Private tracking key</label><input class="search" id="trackOrderToken" autocomplete="off" placeholder="Paste your private tracking key"><button class="btn" type="button" onclick="trackCustomerOrder()">View my order</button><div id="trackedOrderResult" class="muted" style="margin-top:15px" aria-live="polite">Your order details will appear here after verification.</div></div></div></section><footer><div class="shell"><div class="footer-grid"><div><a class="footer-brand" href="#" aria-label="DND Foodstuff and Palm Oil home"><img src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"></a><p>Fresh, wholesome and affordable foodstuff and palm oil, delivered to your doorstep.</p></div><div><h4>Quick Links</h4><p><a href="#">Home</a></p><p><a href="#shop">Products</a></p><p><a href="#about">About Us</a></p><p><a href="#location">Delivery</a></p><p><a href="#track-order">Track Order</a></p></div><div><h4>Contact Us</h4><p>☎ <a href="tel:+2349132832020">09132832020</a></p><p>✉ <a href="mailto:usmanishola525@gmail.com">usmanishola525@gmail.com</a></p><p>⌖ Ado-Ekiti, Ekiti State, Nigeria</p></div><div><h4>Stay Connected</h4><p>Follow DND for updates</p><p><a href="https://wa.me/2349132832020" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></p></div></div><div class="footer-bottom">© <span id="year"></span> DND Foodstuff &amp; Palm Oil. All Rights Reserved. &nbsp; | &nbsp; <strong>Dreams Never Die</strong></div></div></footer>
-<button class="btn cart-fab" onclick="openCart()">Basket · <span id="count">0</span></button><nav class="dnd-mobile-dock" aria-label="Mobile navigation">
+<nav class="dnd-mobile-dock" aria-label="Mobile navigation">
 <button type="button" class="dock-item active" data-dock="home"><span class="dock-icon">⌂</span><span>Home</span></button>
 <button type="button" class="dock-item" data-dock="search"><span class="dock-icon">⌕</span><span>Search</span></button>
 <button type="button" class="dock-item" data-dock="orders"><span class="dock-icon">▤</span><span>Orders</span></button>
 <button type="button" class="dock-item" data-dock="support"><span class="dock-icon">♧</span><span>Support</span></button>
 <button type="button" class="dock-item" data-dock="profile"><span class="dock-icon">●</span><span>Profile</span></button>
 </nav>
-<div class="dock-profile-sheet" id="dockProfileSheet" hidden><div class="dock-profile-card"><button type="button" class="dock-profile-close" id="dockProfileClose" aria-label="Close">×</button><h3>Your DND</h3><p>Manage your shopping with DND Foodstuff &amp; Palm Oil.</p><a href="#track-order" id="dockTrackLink">Track an order</a><a href="tel:+2349132832020">Call customer support</a><a href="https://wa.me/2349132832020" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div><button class="btn chat-fab" onclick="toggleWebChat()">Message DND</button>
+<div class="dock-profile-sheet" id="dockProfileSheet" hidden><div class="dock-profile-card"><button type="button" class="dock-profile-close" id="dockProfileClose" aria-label="Close">×</button><h3>Your DND</h3><p>Manage your shopping with DND Foodstuff &amp; Palm Oil.</p><a href="#track-order" id="dockTrackLink">Track an order</a><a href="tel:+2349132832020">Call customer support</a><a href="https://wa.me/2349132832020" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
 <section class="chat-panel" id="webChatPanel" aria-label="DND customer support chat"><div class="chat-head"><div><h3>Chat with DND</h3><small>Customer support · Ado-Ekiti</small></div><div class="chat-actions"><a class="chat-icon" href="tel:+2349132832020" aria-label="Call DND">☎</a><button class="chat-icon" id="chatExpand" onclick="toggleChatSize()" aria-label="Expand chat">⛶</button><button class="chat-icon" onclick="toggleWebChat()" aria-label="Close chat">×</button></div></div><div class="chat-body"><div style="display:flex;gap:7px"><input id="chatName" aria-label="Your name" placeholder="Your name"><input id="chatPhone" aria-label="Phone number" placeholder="Phone number"></div><div id="chatMessages" class="chat-messages">Welcome to DND. How can we help you today?</div><div class="chat-compose"><textarea id="chatText" rows="1" placeholder="Write a message…" aria-label="Write a message"></textarea><button class="btn" onclick="sendWebsiteMessage()">Send ↗</button></div></div></section>
 <div class="modal checkout-modal" id="modal"><div class="panel checkout-panel"><button class="close" onclick="closeCart()" aria-label="Close checkout">×</button><div class="checkout-heading"><span class="kicker">DND · Secure checkout</span><h2>Complete your order</h2><p>Review your basket, choose retail or wholesale, and confirm your delivery details.</p></div><div id="items" class="muted">Your basket is empty.</div><form id="checkoutForm" onsubmit="submitOrder(event)"><label class="field">Full name</label><input id="name" autocomplete="name" required><label class="field" for="address">Delivery address</label><div class="address-autocomplete"><textarea id="address" rows="2" required autocomplete="street-address" aria-autocomplete="list" aria-controls="addressSuggestions" placeholder="Enter your street, area, house number or nearby landmark. Map suggestions are optional…"></textarea><div id="addressSuggestions" class="address-suggestions" role="listbox" aria-label="Address suggestions" hidden></div></div><div class="location-actions"><button type="button" class="location-button" id="useCurrentLocation">⌖ Use my current location</button><button type="button" class="location-button secondary" id="changeDeliveryLocation">Change location</button></div><div id="locationStatus" class="location-status" aria-live="polite">You can search for any address, use your current location, or type a different delivery address.</div><p class="address-hint">Enter the clearest address you can, including area and a nearby landmark. Choosing a map suggestion is optional. If the map cannot find your street, place the order anyway; the rider will call to confirm the exact location and final delivery fee.</p><label class="field">Choose your price</label><div class="order-type-choice" role="group" aria-label="Choose retail or wholesale"><button class="order-type-option active" type="button" data-order-type="retail"><strong>Retail</strong><small>Everyday purchases</small></button><button class="order-type-option" type="button" data-order-type="wholesale"><strong>Wholesale</strong><small>Bulk and business prices</small></button></div><select id="orderType" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select><label class="field">Payment method</label><select id="payment"><option>Bank transfer</option><option>Cash on delivery</option></select><div id="bankDetails" class="bankbox" style="display:none"><b>Bank transfer details</b><p class="muted">Transfer the exact order amount to this account. Your payment will remain pending until our team confirms receipt in the Moniepoint Business app.</p><div id="bankInfo">Bank details will appear here once provided by DND.</div><div class="muted">After transferring, upload your receipt below. DND will still confirm the money in Moniepoint before approving payment.</div></div><div id="deliverySummary" class="muted" style="margin:12px 0">Delivery fee: loading…</div><button class="btn" style="width:100%" type="submit">Place order securely</button><p class="muted">We confirm your order and payment directly. Never share your card PIN, password or OTP.</p></form><div id="orderSuccess" style="display:none" class="bankbox"></div><div class="checkout-secure-note">Your details are protected. DND never asks for your card PIN or OTP.</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
@@ -681,7 +796,7 @@ document.querySelectorAll(".dock-item").forEach(button=>button.addEventListener(
  if(target==="home"){document.getElementById("home").scrollIntoView({behavior:"smooth",block:"start"});}
  if(target==="search"){document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>document.getElementById("productSearch")?.focus({preventScroll:true}),450);}
  if(target==="orders"){document.getElementById("track-order").scrollIntoView({behavior:"smooth",block:"start"});}
- if(target==="support"){document.getElementById("contact").scrollIntoView({behavior:"smooth",block:"start"});toggleWebChat();}
+ if(target==="support"){document.getElementById("contact").scrollIntoView({behavior:"smooth",block:"start"});}
  if(target==="profile"){document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"});}
 }));
 if("IntersectionObserver" in window){
