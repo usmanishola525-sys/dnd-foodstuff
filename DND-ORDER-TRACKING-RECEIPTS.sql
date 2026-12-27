@@ -1,5 +1,21 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
 
+-- Ensure columns used by checkout and tracking exist before defining the RPCs.
+-- This assumes the site's existing public.orders and public.products tables are present.
+ALTER TABLE public.products
+  ADD COLUMN IF NOT EXISTS wholesale_price numeric(12,2),
+  ADD COLUMN IF NOT EXISTS stock_quantity numeric(12,2) NOT NULL DEFAULT 0;
+
+ALTER TABLE public.orders
+  ADD COLUMN IF NOT EXISTS items jsonb NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS order_type text NOT NULL DEFAULT 'retail',
+  ADD COLUMN IF NOT EXISTS subtotal numeric(12,2) NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS delivery_fee numeric(12,2) NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS total_amount numeric(12,2) NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS payment_status text NOT NULL DEFAULT 'pending',
+  ADD COLUMN IF NOT EXISTS order_status text NOT NULL DEFAULT 'pending',
+  ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+
 -- DND Foodstuff: secure customer order tracking and private payment-receipt uploads.
 -- Run once in Supabase SQL Editor after the existing DND order/delivery migrations.
 -- Receipt screening is limited to file checks and admin review; only Moniepoint confirms payment.
