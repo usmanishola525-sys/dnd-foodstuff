@@ -108,6 +108,31 @@ td select{min-width:120px;max-width:150px;padding:8px!important;font-size:11px!i
 .stock-pill{display:inline-block;margin-top:4px;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:650}
 .stock-pill.low{background:#fff4dc;color:#8c5b0a}.stock-pill.out{background:#fdeaea;color:#a32121}.stock-pill.healthy{background:#e7f4eb;color:#176b3a}
 @media(max-width:760px){.inventory-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-tools{grid-template-columns:1fr 1fr}.inventory-tools input{grid-column:1/-1}.inventory-tools button{grid-column:1/-1}}
+
+/* DND owner console — white and green visual system */
+:root{--ink:#153d2d;--deep:#0b3828;--forest:#0d6848;--gold:#0d6848;--clay:#0b7953;--paper:#fff;--muted:#6c7972;--line:#e1ebe5;--shadow:0 12px 34px rgba(15,66,44,.07)}
+html,body{background:#fff!important;color:#1c2922;font-family:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px;line-height:1.5}
+.top{background:#fff;border-bottom:1px solid #e1ebe5}
+.box,.card,.login{background:#fff;border-color:#e1ebe5;box-shadow:0 5px 20px rgba(15,66,44,.045)}
+.box h2{font-size:17px;font-weight:800;letter-spacing:-.25px;color:#153d2d}
+.card strong{font-size:21px;color:#153d2d}
+.field{font-size:11px;font-weight:700;color:#51665a}
+.btn{background:#0d6848;border-color:#0d6848;color:#fff;font-size:11px;font-weight:700;border-radius:8px}
+.btn:hover{background:#084b34;border-color:#084b34}
+.btn.secondary{background:#f2f8f4;border-color:#d8e8de;color:#15583d}
+input,select,textarea{font-family:"Nunito Sans",sans-serif!important;font-size:12px!important;border-color:#dce9e1!important}
+.admin-nav{background:#fff;border-color:#e1ebe5}
+.admin-nav a{font-size:11px;color:#24563e}
+.notice{background:#f1f8f4;border-color:#dcebe2;color:#315b45;font-size:11px}
+table{font-size:11px}
+th{background:#eff7f2;color:#24563e;font-size:9px}
+tbody tr:hover{background:#f7fbf8}
+#chatThreads>div{background:#fff!important;border-color:#dcebe2!important}
+#chatThreads p{font-size:12px;line-height:1.5}
+.stock-pill.healthy{background:#eaf6ef;color:#176344}
+.stock-pill.low{background:#fff7e6;color:#8a641a}
+.stock-pill.out{background:#fff0f0;color:#a32121}
+@media(max-width:760px){.top{padding:13px 14px}.top .admin-brand-logo{max-height:65px}.box,.card{padding:14px}.box h2{font-size:16px}.card strong{font-size:19px}}
 </style></head><body>
 <div class="top"><div><img class="admin-brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"><div>Private owner dashboard · DND Multipurpose Company Ltd.</div></div><button id="logout" class="btn secondary" style="display:none">Sign out</button></div>
 <div id="login" class="box login"><h2>Owner sign in</h2><p class="muted">Sign in with the Gmail account registered in DND-Foodstuff Supabase Authentication.</p><label class="field" for="email">Email</label><input id="email" type="email" autocomplete="username" style="width:100%"><label class="field" for="password">Password</label><input id="password" type="password" autocomplete="current-password" style="width:100%"><p><button id="signin" class="btn">Sign in</button></p><div id="loginMsg" class="muted" role="status"></div></div>
