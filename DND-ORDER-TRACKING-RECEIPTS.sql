@@ -4,6 +4,8 @@
 
 ALTER TABLE public.orders
   ALTER COLUMN customer_phone DROP NOT NULL,
+  ADD COLUMN IF NOT EXISTS transfer_fee numeric(12,2) NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS delivery_distance_km numeric(10,2),
   ADD COLUMN IF NOT EXISTS tracking_token_hash text;
 
 CREATE TABLE IF NOT EXISTS public.order_receipts (
@@ -142,6 +144,7 @@ BEGIN
   IF split_part(p_storage_path,'/',1)<>p_order_id::text
      OR split_part(p_storage_path,'/',2)<>p_tracking_token
      OR split_part(p_storage_path,'/',3)='' THEN RAISE EXCEPTION 'Receipt file path is invalid'; END IF;
+  IF NOT EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='order-receipts' AND name=p_storage_path) THEN RAISE EXCEPTION 'Receipt file was not found in secure storage'; END IF;
   INSERT INTO public.order_receipts(order_id,storage_path,review_status,screening_note)
   VALUES(p_order_id,p_storage_path,'pending_review','File type and size accepted. Authenticity must be confirmed against the Moniepoint transaction.')
   RETURNING id INTO receipt_id;
