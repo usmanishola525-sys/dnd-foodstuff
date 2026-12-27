@@ -340,6 +340,29 @@ footer{margin-top:0;background:#062512 url('https://images.unsplash.com/photo-15
 .footer-brand img{max-width:160px}
 footer{padding:30px 0 18px}
 }
+
+/* Mobile hero height correction: match the compact proportions of the approved reference */
+.announcement-rail,.announcement-track{display:none!important;height:0!important;visibility:hidden!important}
+@media(max-width:680px){
+  .hero{padding:0!important;margin:0!important}
+  .hero-backdrop{height:248px!important;min-height:248px!important;max-height:248px!important;overflow:hidden;background-position:62% center!important}
+  .hero-backdrop:after{display:none!important}
+  .hero-copy-wrap{padding:13px 0 12px!important}
+  .hero-gold-pill{font-size:10px!important;padding:4px 12px!important}
+  .hero h1{font-size:clamp(35px,10vw,43px)!important;line-height:.91!important;letter-spacing:-1.2px!important;margin:8px 0 7px!important}
+  .hero-copy{font-size:12px!important;line-height:1.18!important}
+  .hero-cta{margin:10px 0 0!important}
+  .hero-cta .btn{min-height:34px!important;padding:7px 18px!important;font-size:11px!important}
+  .dnd-benefits{width:calc(100% - 20px)!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 3px!important;padding:9px 9px!important;margin:0 auto!important;border-radius:0 0 12px 12px!important}
+  .dnd-benefits>div{min-height:27px!important;gap:8px!important;padding:0 4px!important;font-size:17px!important;line-height:1!important}
+  .dnd-benefits span{font-size:9px!important;line-height:1.1!important}
+  #shop{padding-top:17px!important}
+}
+@media(max-width:370px){
+  .hero-backdrop{height:238px!important;min-height:238px!important;max-height:238px!important}
+  .hero h1{font-size:35px!important}
+  .hero-copy{font-size:11px!important}
+}
 </style></head><body>
 <div class="dnd-topbar"><div class="shell"><span>🛡 Trusted &amp; Reliable</span><span>🚚 Fast Delivery Nationwide &amp; Worldwide</span><a href="mailto:usmanishola525@gmail.com">✉ usmanishola525@gmail.com</a><a href="tel:+2349132832020">☎ 09132832020</a></div></div><header><div class="shell nav"><a class="brand" href="#" aria-label="DND Foodstuff and Palm Oil home"><img class="brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"></a><nav class="navlinks" aria-label="Main navigation"><a class="nav-home" href="#">⌂ Home</a><a href="#shop">Products⌄</a><a href="#about">About Us</a><a href="#location">Delivery</a><a href="#contact">Contact</a></nav><div class="navactions"><input class="nav-search" id="navProductSearch" type="search" placeholder="Search products…" aria-label="Search products"><button class="iconbtn" type="button" onclick="openCart()" aria-label="Open basket">🛒 <span id="navCount">0</span></button><a class="iconbtn owner-link" href="admin.html" aria-label="Owner dashboard">Owner</a></div></div></header>
 
