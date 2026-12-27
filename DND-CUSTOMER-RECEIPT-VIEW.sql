@@ -1,26 +1,41 @@
--- DND Foodstuff: let a customer securely reopen their own uploaded receipt.
--- Run once in Supabase SQL Editor after DND-ORDER-TRACKING-RECEIPTS.sql.
--- Access is restricted by the unguessable order tracking token stored in the path.
+-- DND Foodstuff: secure customer access to their own uploaded receipt.
+-- Run AFTER DND-ORDER-TRACKING-RECEIPTS.sql in Supabase SQL Editor.
+-- The private file is accessible only when the caller supplies the matching order ID + secret tracking token.
+
+CREATE OR REPLACE FUNCTION public.can_view_order_receipt(p_order_id uuid,p_tracking_token text)
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path=public,extensions
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.orders o
+    WHERE o.id=p_order_id
+      AND o.tracking_token_hash=encode(
+        extensions.digest(coalesce(p_tracking_token,''),'sha256'),'hex'
+      )
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.can_view_order_receipt(uuid,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.can_view_order_receipt(uuid,text) TO anon,authenticated;
 
 DROP POLICY IF EXISTS "Customers can view own order receipt with tracking token" ON storage.objects;
 CREATE POLICY "Customers can view own order receipt with tracking token"
-ON storage.objects FOR SELECT TO anon, authenticated
+ON storage.objects FOR SELECT TO anon,authenticated
 USING (
   bucket_id='order-receipts'
   AND array_length(storage.foldername(name),1)=2
-  AND EXISTS (
-    SELECT 1
-    FROM public.orders o
-    WHERE o.id::text=(storage.foldername(name))[1]
-      AND o.tracking_token_hash=encode(
-        extensions.digest((storage.foldername(name))[2],'sha256'),'hex'
-      )
+  AND public.can_view_order_receipt(
+    (storage.foldername(name))[1]::uuid,
+    (storage.foldername(name))[2]
   )
 );
 
 CREATE OR REPLACE FUNCTION public.get_customer_order(p_order_id uuid,p_tracking_token text)
 RETURNS jsonb
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,extensions AS $$
 DECLARE result jsonb;
 BEGIN
   SELECT jsonb_build_object(
