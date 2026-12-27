@@ -58,7 +58,7 @@ LANGUAGE sql
 SECURITY DEFINER
 STABLE
 SET search_path=public,extensions
-AS $
+AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.orders o
     WHERE o.id=p_order_id
