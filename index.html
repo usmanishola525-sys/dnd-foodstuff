@@ -1148,7 +1148,7 @@ function dndUpdateCartScreen(){
 }
 document.querySelectorAll(".dock-item").forEach(button=>button.addEventListener("click",()=>dndShowScreen(button.dataset.dock)));
 document.querySelectorAll("[data-dnd-goto]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();dndShowScreen(a.dataset.dndGoto)}));
- document.querySelectorAll("[onclick="window.openDndSupportChat()"]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openDndSupportChat();}));
+ // Chat controls use their direct inline handlers; no selector binding is needed.
 document.querySelectorAll("[data-order-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-order-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("[data-order-panel]").forEach(x=>x.hidden=x.dataset.orderPanel!==b.dataset.orderTab);}));
 document.getElementById("dndExploreProducts")?.addEventListener("click",()=>dndShowScreen("search"));
 document.getElementById("dndOrderHistory")?.addEventListener("click",e=>{e.preventDefault();document.querySelector('[data-order-tab="ongoing"]')?.click();});
