@@ -215,8 +215,8 @@ header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 12px #0
 .owner-link{display:none!important}
 .announcement-rail{display:none!important}
 .hero{padding:0;margin:0;background:#082515}
-.hero-backdrop{height:340px;min-height:340px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(3,28,12,.94) 0%,rgba(3,28,12,.78) 33%,rgba(3,28,12,.08) 76%),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=90');background-size:cover;background-position:center 54%}
-.hero-backdrop:after{content:"";position:absolute;right:max(7%,calc((100vw - 1200px)/2 + 20px));top:205px;width:150px;height:80px;background:url('dnd-foodstuff-logo.svg') center/contain no-repeat;filter:drop-shadow(0 2px 5px #fff9);opacity:.96;pointer-events:none}
+.hero-backdrop{position:relative;height:340px;min-height:340px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(3,28,12,.94) 0%,rgba(3,28,12,.78) 33%,rgba(3,28,12,.08) 76%),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=90');background-size:cover;background-position:center 54%}
+.hero-backdrop:after{content:"";position:absolute;z-index:2;right:8%;top:42%;width:145px;height:76px;border-radius:8px;background:#fff url('dnd-foodstuff-logo.svg') center/contain no-repeat;box-shadow:0 4px 16px #0004;opacity:.97;pointer-events:none}
 .hero-copy-wrap{padding:26px 0 30px;color:#fff}
 .hero-gold-pill{background:#f4c51b;color:#10190f;border-radius:30px;padding:5px 22px;font-size:16px;font-weight:900}
 .hero h1{color:#fff;font-size:clamp(56px,6.4vw,78px);line-height:.94;letter-spacing:-2px;margin:12px 0}
@@ -304,7 +304,7 @@ footer{margin-top:0;background:#062512 url('https://images.unsplash.com/photo-15
 .navlinks a{font-size:10px;padding:8px 3px}
 .navlinks .nav-home{padding:7px 11px}
 .hero-backdrop{height:345px;min-height:345px;background-position:68% center;background-image:linear-gradient(90deg,rgba(3,28,12,.94),rgba(3,28,12,.65) 60%,rgba(3,28,12,.14)),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1100&q=85')}
-.hero-backdrop:after{display:none}
+.hero-backdrop:after{display:block;right:5%;top:55%;width:90px;height:48px}
 .hero-copy-wrap{padding:25px 0}
 .hero-gold-pill{font-size:12px;padding:6px 15px}
 .hero h1{font-size:clamp(44px,11vw,60px);letter-spacing:-1.5px}
