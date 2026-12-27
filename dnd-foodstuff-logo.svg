@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
+<title id="title">DND Foodstuff and Palm Oil</title><desc id="desc">DND monogram with golden grain, palm leaves and palm oil motif, with Dreams Never Die tagline.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c75b"/><stop offset="1" stop-color="#c8871e"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17633b"/><stop offset="1" stop-color="#07351f"/></linearGradient></defs>
+<g transform="translate(12 10)">
+<path d="M18 117C36 83 45 45 83 15c-8 30-18 49-35 65 26-24 53-33 81-33-22 17-43 27-67 32 26-6 51-3 73 8-32 1-55 4-82 18" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+<path d="M20 128c35 18 78 18 118-2" fill="none" stroke="url(#d)" stroke-width="8" stroke-linecap="round"/>
+<g fill="url(#g)"><ellipse cx="45" cy="52" rx="5" ry="12" transform="rotate(-38 45 52)"/><ellipse cx="59" cy="35" rx="5" ry="12" transform="rotate(-30 59 35)"/><ellipse cx="76" cy="22" rx="5" ry="11" transform="rotate(-22 76 22)"/><ellipse cx="91" cy="14" rx="5" ry="10" transform="rotate(-15 91 14)"/></g>
+<text x="145" y="112" font-family="Georgia,serif" font-size="108" font-weight="bold" letter-spacing="-7" fill="url(#d)">DND</text>
+<path d="M148 126H700" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+<text x="150" y="157" font-family="Georgia,serif" font-size="27" font-weight="bold" letter-spacing="1.2" fill="#123b2b">FOODSTUFF &amp; PALM OIL</text>
+<text x="470" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-style="italic" letter-spacing="3" fill="#a56d1c">DREAMS NEVER DIE</text>
+</g></svg>
