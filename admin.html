@@ -313,7 +313,7 @@ $('assignRider').addEventListener('click',async()=>{
  const order_id=$('dispatchOrder').value,rider_id=$('dispatchRider').value;
  if(!order_id||!rider_id){message('dispatchMsg','Select both an order and an approved online rider.','error');return;}
  const b=$('assignRider');b.disabled=true;
- const {error}=await client.from('delivery_assignments').insert({order_id,rider_id,assigned_by:(await client.auth.getUser()).data.user.id,status:'offered'});
+ const orderLookup=await client.from('orders').select('delivery_address').eq('id',order_id).single();if(orderLookup.error){message('dispatchMsg','Could not load the customer delivery address: '+orderLookup.error.message,'error');b.disabled=false;return;}const delivery_address=String(orderLookup.data?.delivery_address||'').trim()||'Address to be confirmed by DND';const {error}=await client.from('delivery_assignments').insert({order_id,rider_id,delivery_address,assigned_by:(await client.auth.getUser()).data.user.id,status:'offered'});
  if(error){message('dispatchMsg','Assignment failed: '+error.message,'error');b.disabled=false;return;}
  await client.from('orders').update({order_status:'confirmed'}).eq('id',order_id);
  message('dispatchMsg','Delivery offer sent to rider.','success');await Promise.all([loadRiders(),loadOrders(),loadPayouts()]);b.disabled=false;
