@@ -49,10 +49,14 @@
   if(!data||!data.assignment_id){live.innerHTML='<div class="dnd-live-head"><b>Delivery updates</b><p class="muted">Your order is waiting for a rider assignment.</p></div>';return;}
   const lat=Number(data.latitude),lng=Number(data.longitude),hasGPS=Number.isFinite(lat)&&Number.isFinite(lng);
   if(!hasGPS){live.innerHTML='<div class="dnd-live-head"><b>Delivery partner assigned</b><p class="muted">Waiting for the rider to share their live location.</p></div>';return;}
-  live.innerHTML='<div class="dnd-live-head"><b>Live delivery</b><div class="dnd-eta"><div><small id="dndEtaLabel">Calculating road ETA</small><strong id="dndEtaValue">Calculating…</strong></div><div style="text-align:right"><small>Distance</small><strong id="dndEtaDistance" style="font-size:16px">—</strong></div></div></div><div id="dndRiderMap" role="img" aria-label="Live rider location and delivery route"></div><div class="dnd-map-attribution">Live rider GPS · Road route estimate · © OpenStreetMap · CARTO</div><div class="dnd-live-meta"><p><b>Rider:</b> '+safe(data.rider_name||'DND delivery partner')+'</p><p><b>Vehicle:</b> '+safe(data.vehicle_type||'—')+' '+safe(data.vehicle_plate||'')+'</p><p><b>Contact:</b> '+(data.rider_phone?'<a href="tel:'+safe(data.rider_phone)+'">'+safe(data.rider_phone)+'</a>':'Not available')+'</p><small>GPS updated: '+(data.location_updated_at?new Date(data.location_updated_at).toLocaleTimeString():'Just now')+'</small></div>';
-  const map=createMap(lat,lng);
-  if(!map)return;
-  const point=[lat,lng];
+  if(!$('dndRiderMap')){
+   live.innerHTML='<div class="dnd-live-head"><b>Live delivery</b><div class="dnd-eta"><div><small id="dndEtaLabel">Calculating road ETA</small><strong id="dndEtaValue">Calculating…</strong></div><div style="text-align:right"><small>Distance</small><strong id="dndEtaDistance" style="font-size:16px">—</strong></div></div></div><div id="dndRiderMap" role="img" aria-label="Live rider location and delivery route"></div><div class="dnd-map-attribution">Live rider GPS · Road route estimate · © OpenStreetMap · CARTO</div><div class="dnd-live-meta"><p><b>Rider:</b> <span id="dndRiderName"></span></p><p><b>Vehicle:</b> <span id="dndRiderVehicle"></span></p><p><b>Contact:</b> <span id="dndRiderPhone"></span></p><small id="dndGpsUpdated"></small></div>';
+  }
+  $('dndRiderName').textContent=data.rider_name||'DND delivery partner';
+  $('dndRiderVehicle').textContent=(data.vehicle_type||'—')+' '+(data.vehicle_plate||'');
+  $('dndRiderPhone').innerHTML=data.rider_phone?'<a href="tel:'+safe(data.rider_phone)+'">'+safe(data.rider_phone)+'</a>':'Not available';
+  $('dndGpsUpdated').textContent='GPS updated: '+(data.location_updated_at?new Date(data.location_updated_at).toLocaleTimeString():'Just now');
+  const point=[lat,lng],map=createMap(lat,lng);if(!map)return;
   if(!riderMarker)riderMarker=L.marker(point,{icon:riderIcon(L),title:'DND delivery rider'}).addTo(map);
   else riderMarker.setLatLng(point);
   if(destination){
