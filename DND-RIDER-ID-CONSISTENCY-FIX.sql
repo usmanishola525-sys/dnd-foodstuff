@@ -31,7 +31,7 @@ $$;
 
 -- D. Drop the old FK BEFORE converting values. Otherwise PostgreSQL would
 --    reject the update because the new user UUID is not the old referenced id.
-DO $
+DO $$
 DECLARE fk_name text;
 BEGIN
   FOR fk_name IN
@@ -44,7 +44,7 @@ BEGIN
     EXECUTE format('ALTER TABLE public.delivery_assignments DROP CONSTRAINT %I',fk_name);
   END LOOP;
 END
-$;
+$$;
 
 -- B. Convert existing assignments from the old profile primary key (id)
 --    to the authenticated user UUID (user_id). If id is not present, this
