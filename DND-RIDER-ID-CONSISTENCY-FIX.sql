@@ -69,9 +69,9 @@ BEGIN
     SELECT 1
     FROM public.delivery_assignments da
     LEFT JOIN public.rider_profiles rp ON rp.user_id=da.rider_id
-    WHERE rp.user_id IS NULL
+    WHERE da.rider_id IS NOT NULL AND rp.user_id IS NULL
   ) THEN
-    RAISE EXCEPTION 'Migration stopped: one or more delivery assignments cannot be matched to rider_profiles.user_id. No changes were committed.';
+    RAISE EXCEPTION 'Migration stopped: one or more assigned rider IDs cannot be matched to rider_profiles.user_id. No changes were committed.';
   END IF;
 END
 $$;
@@ -81,9 +81,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS dnd_rider_profiles_user_id_uidx
 ON public.rider_profiles(user_id);
 
 -- D. Install the correct FK after all existing assignment IDs are converted.
-ALTER TABLE public.delivery_assignments
-  ALTER COLUMN rider_id SET NOT NULL;
-
 ALTER TABLE public.delivery_assignments
   ADD CONSTRAINT delivery_assignments_rider_id_fkey
   FOREIGN KEY (rider_id)
