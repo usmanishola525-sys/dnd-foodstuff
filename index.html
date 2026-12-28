@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="Shop quality foodstuff, palm oil and wholesale essentials from DND Foodstuff & Palm Oil, Nigeria."><title>DND Foodstuff & Palm Oil | Dreams Never Die</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><meta name="description" content="Shop quality foodstuff, palm oil and wholesale essentials from DND Foodstuff & Palm Oil, Nigeria."><title>DND Foodstuff & Palm Oil | Dreams Never Die</title>
 
 <link rel="preconnect" href="https://palatmcjvrgtkgtmdkdo.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://photon.komoot.io"><link rel="preconnect" href="https://router.project-osrm.org"><style>:root{--ink:#123b2b;--deep:#092719;--forest:#123b2b;--gold:#e0b323;--clay:#a97912;--paper:#fbf8ef;--white:#fff;--muted:#6f766f;--line:#e6e2d5;--shadow:0 16px 42px rgba(18,59,43,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}.shell{width:min(1200px,calc(100% - 48px));margin:auto}
@@ -867,6 +867,136 @@ body[data-dnd-screen="orders"] .dnd-order-tabs button.active{background:#eaf6ef!
 body[data-dnd-screen="orders"] .dnd-orders-history{background:#f4f9f6;border-color:#dcebe2;font-size:12px!important}
 body[data-dnd-screen="support"] #contact .dnd-help-title{font-size:18px!important;color:#174c34}
 body[data-dnd-screen="support"] #contact .dnd-help-card h3{background:#eff8f3!important;color:#174c34!important}
+
+/* DND reference redesign — consistent white, forest green and gold mobile storefront */
+:root{--dnd-green:#075b36;--dnd-deep:#073d28;--dnd-mint:#edf7ef;--dnd-gold:#e8b72e;--dnd-border:#e3e9e4;--dnd-soft-shadow:0 5px 18px rgba(16,45,29,.09)}
+@media(max-width:680px){
+ html,body{background:#fff!important;color:#17231c!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ body:before{display:none!important}
+ body[data-dnd-screen] .dnd-topbar{display:none!important}
+ body[data-dnd-screen] header{display:block!important;position:sticky!important;top:0!important;z-index:80!important;background:#fff!important;border-bottom:1px solid var(--dnd-border)!important;box-shadow:0 2px 12px rgba(15,45,27,.05)!important}
+ body[data-dnd-screen] header .shell{width:100%!important;padding:0 15px!important}
+ body[data-dnd-screen] header .nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:7px 10px!important;padding:9px 0 10px!important}
+ body[data-dnd-screen] header .brand{grid-column:1;grid-row:1;width:auto!important;max-width:250px!important;padding:0!important;margin:0!important}
+ body[data-dnd-screen] header .brand-logo{width:100%!important;max-width:245px!important;max-height:58px!important;object-fit:contain!important}
+ body[data-dnd-screen] header .navlinks{display:none!important}
+ body[data-dnd-screen] header .navactions{position:static!important;grid-column:2;grid-row:1;display:flex!important;gap:7px!important;margin:0!important}
+ body[data-dnd-screen] header .nav-search{display:none!important}
+ body[data-dnd-screen] header .iconbtn{display:inline-flex!important;align-items:center;justify-content:center;border:0!important;background:#f0f7f2!important;color:var(--dnd-green)!important;width:39px;height:39px;min-height:39px!important;padding:7px!important;font-size:14px!important}
+ body[data-dnd-screen] header .owner-link{display:none!important}
+ body[data-dnd-screen] .dnd-app-location{display:flex!important;position:relative!important;top:auto!important;z-index:5!important;min-height:48px!important;padding:8px 16px!important;margin:0!important;background:#fff!important;border-bottom:0!important;box-shadow:none!important;gap:8px!important}
+ body[data-dnd-screen] .dnd-app-location>span{font-size:19px!important}
+ body[data-dnd-screen] .dnd-app-location input{height:38px!important;padding:0 12px!important;border:1px solid #e4e9e5!important;border-radius:22px!important;background:#f7f9f7!important;font:500 12px Inter,sans-serif!important}
+ body[data-dnd-screen] .dnd-app-location button{border-radius:22px!important;background:#eaf5ed!important;color:var(--dnd-green)!important;padding:8px 12px!important;font:700 11px Inter,sans-serif!important}
+ body[data-dnd-screen] main{padding:0 0 100px!important;background:#fff!important}
+ body[data-dnd-screen] .section{padding:18px 0 25px!important}
+ body[data-dnd-screen] .section h2,body[data-dnd-screen] .section-head h2{font:700 23px/1.2 Inter,sans-serif!important;letter-spacing:-.55px!important;color:#122b1d!important}
+ body[data-dnd-screen] .sub{font:400 12px/1.5 Inter,sans-serif!important;color:#69756d!important}
+ body[data-dnd-screen] .btn{border:0!important;border-radius:24px!important;background:var(--dnd-green)!important;color:#fff!important;min-height:42px!important;padding:10px 17px!important;font:700 12px Inter,sans-serif!important;box-shadow:none!important}
+ body[data-dnd-screen] .btn.lime{background:var(--dnd-gold)!important;color:#182315!important}
+ body[data-dnd-screen="home"] #home{padding:10px 16px 0!important;margin:0!important;background:#fff!important}
+ body[data-dnd-screen="home"] #home .hero-backdrop{min-height:245px!important;height:auto!important;border-radius:17px!important;overflow:hidden!important;background-image:linear-gradient(90deg,rgba(4,47,26,.96),rgba(4,58,30,.82) 45%,rgba(4,58,30,.08)),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1100&q=85')!important;background-size:cover!important;background-position:center!important}
+ body[data-dnd-screen="home"] #home .hero-copy-wrap{padding:25px 17px!important}
+ body[data-dnd-screen="home"] #home .hero-gold-pill{display:none!important}
+ body[data-dnd-screen="home"] #home .hero h1{max-width:245px!important;margin:0 0 10px!important;font:700 30px/1.12 "Playfair Display",Georgia,serif!important;letter-spacing:-.4px!important;color:#fff!important}
+ body[data-dnd-screen="home"] #home .hero h1 span{color:#f6d46d!important;font-style:normal!important}
+ body[data-dnd-screen="home"] #home .hero-copy{max-width:230px!important;margin:0!important;font:400 11px/1.45 Inter,sans-serif!important;color:#fff!important}
+ body[data-dnd-screen="home"] #home .hero-cta{margin:14px 0 0!important}
+ body[data-dnd-screen="home"] #home .hero-cta .btn{width:auto!important;min-height:36px!important;padding:8px 18px!important}
+ body[data-dnd-screen="home"] .dnd-benefits{display:none!important}
+ body[data-dnd-screen="home"] #shop{padding:17px 0 22px!important;background:#fff!important}
+ body[data-dnd-screen="home"] #shop .shell{width:100%!important;padding:0 16px!important}
+ body[data-dnd-screen="home"] #shop .section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 12px!important;padding:0!important}
+ body[data-dnd-screen="home"] #shop .section-head h2{font-size:21px!important;margin:0!important}
+ body[data-dnd-screen="home"] #shop .section-head .sub,body[data-dnd-screen="home"] #shop .section-head .kicker,body[data-dnd-screen="home"] #shop .section-head .pill{display:none!important}
+ body[data-dnd-screen="home"] #shop .dnd-categories{display:flex!important;gap:8px!important;overflow-x:auto!important;padding:0 0 14px!important}
+ body[data-dnd-screen="home"] #shop .dnd-category{flex:0 0 88px!important;min-height:82px!important;border:0!important;border-radius:15px!important;background:#eff7f0!important;color:#183c27!important;font:600 11px Inter,sans-serif!important}
+ body[data-dnd-screen="home"] #shop .catalog-tools,body[data-dnd-screen="home"] #shop .dnd-search-extras{display:none!important}
+ body[data-dnd-screen="home"] #shop .product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;padding:0!important}
+ body[data-dnd-screen="home"] #shop .product{border:1px solid var(--dnd-border)!important;border-radius:15px!important;box-shadow:var(--dnd-soft-shadow)!important;overflow:hidden!important;background:#fff!important}
+ body[data-dnd-screen="home"] #shop .product-photo{height:125px!important;background:#f5f8f5!important}
+ body[data-dnd-screen="home"] #shop .product-info{padding:10px!important}
+ body[data-dnd-screen="home"] #shop .product-info h3{font:600 13px/1.3 Inter,sans-serif!important;color:#15241a!important}
+ body[data-dnd-screen="home"] #shop .prices{display:block!important;margin:7px 0!important}
+ body[data-dnd-screen="home"] #shop .prices>div{padding:0!important;border:0!important;background:transparent!important}
+ body[data-dnd-screen="home"] #shop .prices>div+div{display:none!important}
+ body[data-dnd-screen="home"] #shop .prices small{display:none!important}
+ body[data-dnd-screen="home"] #shop .prices b{font:700 15px Inter,sans-serif!important;color:var(--dnd-green)!important}
+ body[data-dnd-screen="home"] #shop .addbtn{width:100%!important;border-radius:22px!important;background:var(--dnd-green)!important;font:600 11px Inter,sans-serif!important}
+ body[data-dnd-screen="home"] #about,body[data-dnd-screen="home"] #location,body[data-dnd-screen="home"] .dnd-promise-section{padding:12px 16px!important}
+ body[data-dnd-screen="home"] .dnd-promo{border-radius:15px!important}
+ body[data-dnd-screen="search"] #shop{padding:15px 0 25px!important;background:#fff!important}
+ body[data-dnd-screen="search"] #shop .shell{width:100%!important;padding:0 16px!important}
+ body[data-dnd-screen="search"] #shop .section-head{display:block!important;margin:0 0 14px!important;padding:0!important}
+ body[data-dnd-screen="search"] #shop .section-head h2{font:700 24px Inter,sans-serif!important}
+ body[data-dnd-screen="search"] #shop .section-head .sub{display:none!important}
+ body[data-dnd-screen="search"] #shop .dnd-categories{padding:0 0 14px!important}
+ body[data-dnd-screen="search"] #shop .catalog-tools{display:flex!important;padding:0!important;margin:0 0 14px!important;gap:8px!important}
+ body[data-dnd-screen="search"] #shop .catalog-tools .search{flex:1 0 100%!important;height:47px!important;border:1px solid var(--dnd-border)!important;border-radius:24px!important;background:#f7f9f7!important;font:400 13px Inter,sans-serif!important}
+ body[data-dnd-screen="search"] #shop .filter{border:0!important;border-radius:22px!important;background:#edf6ef!important;color:var(--dnd-green)!important;font:600 10px Inter,sans-serif!important}
+ body[data-dnd-screen="search"] #shop .filter.active{background:var(--dnd-green)!important;color:#fff!important}
+ body[data-dnd-screen="search"] #shop .product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;padding:0!important}
+ body[data-dnd-screen="search"] #shop .product{border:1px solid var(--dnd-border)!important;border-radius:14px!important;box-shadow:var(--dnd-soft-shadow)!important;background:#fff!important}
+ body[data-dnd-screen="search"] #shop .product-photo{height:130px!important;border-radius:12px!important;background:#f5f8f5!important}
+ body[data-dnd-screen="search"] #shop .product-info{padding:10px!important}
+ body[data-dnd-screen="search"] #shop .product-info h3{font:600 13px/1.3 Inter,sans-serif!important;color:#17251b!important}
+ body[data-dnd-screen="search"] #shop .prices{display:block!important;margin:7px 0!important}
+ body[data-dnd-screen="search"] #shop .prices>div{padding:0!important;border:0!important;background:transparent!important}
+ body[data-dnd-screen="search"] #shop .prices>div+div{display:none!important}
+ body[data-dnd-screen="search"] #shop .prices small{display:none!important}
+ body[data-dnd-screen="search"] #shop .prices b{font:700 15px Inter,sans-serif!important;color:var(--dnd-green)!important}
+ body[data-dnd-screen="search"] #shop .addbtn{border-radius:22px!important;background:var(--dnd-green)!important;font:600 11px Inter,sans-serif!important}
+ body[data-dnd-screen="orders"] #track-order{padding:0 0 28px!important;background:#fff!important}
+ body[data-dnd-screen="orders"] #track-order .shell{width:100%!important;padding:0 16px!important}
+ body[data-dnd-screen="orders"] .dnd-orders-head{margin:0 -16px 0!important;padding:22px 18px 68px!important;background:#eff7f0!important}
+ body[data-dnd-screen="orders"] .dnd-orders-head h2{font:700 25px Inter,sans-serif!important;color:#172b1d!important}
+ body[data-dnd-screen="orders"] .dnd-order-tabs{margin:-50px 0 15px!important;padding:5px!important;border:1px solid var(--dnd-border)!important;border-radius:13px!important;background:#fff!important}
+ body[data-dnd-screen="orders"] .dnd-order-tabs button{border-radius:10px!important;padding:11px 5px!important;font:600 12px Inter,sans-serif!important}
+ body[data-dnd-screen="orders"] .dnd-order-tabs button.active{background:var(--dnd-green)!important;color:#fff!important}
+ body[data-dnd-screen="orders"] .dnd-orders-history{border:0!important;border-radius:12px!important;background:#eff7f0!important;color:var(--dnd-green)!important;font:600 12px Inter,sans-serif!important}
+ body[data-dnd-screen="orders"] .dnd-order-panel{border:1px solid var(--dnd-border)!important;border-radius:15px!important;padding:13px!important;margin:12px 0!important;box-shadow:var(--dnd-soft-shadow)!important}
+ body[data-dnd-screen="orders"] .dnd-order-panel h3{font:600 16px Inter,sans-serif!important;color:#172b1d!important}
+ body[data-dnd-screen="orders"] .dnd-order-panel .map-explorer{padding:4px!important}
+ body[data-dnd-screen="orders"] .dnd-order-panel input{border-radius:10px!important;background:#f8faf8!important}
+ body[data-dnd-screen="support"] #contact{padding:0 0 25px!important;background:#fff!important}
+ body[data-dnd-screen="support"] #contact .shell{width:100%!important;padding:0 16px!important}
+ body[data-dnd-screen="support"] #contact .dnd-help-title{font:700 23px Inter,sans-serif!important;color:#172b1d!important;margin:18px 0 12px!important}
+ body[data-dnd-screen="support"] #contact .dnd-help-card{border:1px solid var(--dnd-border)!important;border-radius:14px!important;box-shadow:var(--dnd-soft-shadow)!important}
+ body[data-dnd-screen="support"] #contact .dnd-help-card h3{background:#eff7f0!important;color:var(--dnd-green)!important;font:600 15px Inter,sans-serif!important}
+ body[data-dnd-screen="support"] #contact .dnd-help-card details{font:500 12px Inter,sans-serif!important;padding:14px!important}
+ body[data-dnd-screen="support"] #contact .dnd-support-actions{grid-template-columns:1fr!important;gap:9px!important}
+ body[data-dnd-screen="support"] #contact .dnd-support-action{min-height:62px!important;border:1px solid var(--dnd-border)!important;border-radius:14px!important;box-shadow:var(--dnd-soft-shadow)!important;font:500 12px Inter,sans-serif!important}
+ body[data-dnd-screen="support"] #contact .dnd-support-action strong{font:600 14px Inter,sans-serif!important;color:var(--dnd-green)!important}
+ body[data-dnd-screen="support"] #contact .dnd-support-action.primary{background:var(--dnd-green)!important}
+ body[data-dnd-screen="support"] #contact .dnd-support-action.primary strong,body[data-dnd-screen="support"] #contact .dnd-support-action.primary small{color:#fff!important}
+ body[data-dnd-screen="profile"] #profile{padding:0 0 25px!important;background:#fff!important}
+ body[data-dnd-screen="profile"] #profile .shell{width:100%!important;padding:0 16px!important}
+ body[data-dnd-screen="profile"] .dnd-profile-top{margin:0 -16px 15px!important;padding:20px 16px!important;background:linear-gradient(110deg,#073d28,#0c6841)!important;color:#fff!important;border-radius:0 0 17px 17px!important}
+ body[data-dnd-screen="profile"] .dnd-profile-avatar{width:72px!important;height:72px!important;border-radius:50%!important;background:#e7f4ea!important;padding:10px!important}
+ body[data-dnd-screen="profile"] .dnd-profile-avatar svg{display:none!important}
+ body[data-dnd-screen="profile"] .dnd-profile-avatar:before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 32%,#0b6841 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#0b6841 0 37%,transparent 38%)}
+ body[data-dnd-screen="profile"] .dnd-avatar-status{display:none!important}
+ body[data-dnd-screen="profile"] .dnd-profile-top h2{font:600 20px Inter,sans-serif!important;color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-profile-metrics span{background:#ffffff20!important;border-color:#ffffff35!important;color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-profile-metrics span b{color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-account-pill{background:#ffffff18!important;border-color:#ffffff35!important;color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-profile-group{margin:0 0 12px!important;border:1px solid var(--dnd-border)!important;border-radius:14px!important;overflow:hidden!important;box-shadow:var(--dnd-soft-shadow)!important}
+ body[data-dnd-screen="profile"] .dnd-profile-group h3{padding:12px 14px!important;background:#eff7f0!important;color:var(--dnd-green)!important;font:600 13px Inter,sans-serif!important}
+ body[data-dnd-screen="profile"] .dnd-profile-link{min-height:53px!important;padding:11px 14px!important;gap:11px!important;border-bottom:1px solid #edf0ed!important;font:500 12px Inter,sans-serif!important;color:#1b2d20!important}
+ body[data-dnd-screen="profile"] .profile-row-icon{width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:#edf7ef!important;color:var(--dnd-green)!important;font-size:16px!important}
+ body[data-dnd-screen="profile"] .profile-row-arrow{font-size:20px!important;color:#68766c!important}
+ body[data-dnd-screen="profile"] .dnd-wallet-card{margin:12px 0!important;padding:17px!important;border:0!important;border-radius:14px!important;background:linear-gradient(110deg,#073d28,#0c6841)!important;color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-wallet-card *{color:#fff!important}
+ body[data-dnd-screen="profile"] .dnd-wallet-add{border:0!important;border-radius:22px!important;background:var(--dnd-gold)!important;color:#172315!important}
+ body[data-dnd-screen] .dnd-mobile-dock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;height:68px!important;padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important;border:1px solid #e7ece8!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;box-shadow:0 -3px 18px rgba(16,45,29,.08)!important;background:rgba(255,255,255,.98)!important;backdrop-filter:blur(14px)!important}
+ body[data-dnd-screen] .dock-item{height:54px!important;gap:2px!important;font:500 10px Inter,sans-serif!important;color:#7c857f!important}
+ body[data-dnd-screen] .dock-item .dock-icon{font-size:22px!important;color:#6e7b72!important}
+ body[data-dnd-screen] .dock-item.active{color:var(--dnd-green)!important;font-weight:700!important}
+ body[data-dnd-screen] .dock-item.active .dock-icon{color:var(--dnd-green)!important}
+ body[data-dnd-screen] .chat-panel{z-index:10020!important}
+}
+
 </style></head><body data-dnd-screen="home">
 <div class="dnd-topbar"><div class="shell"><span>🛡 Trusted &amp; Reliable</span><span>🚚 Fast Delivery Nationwide &amp; Worldwide</span><a href="mailto:usmanishola525@gmail.com">✉ usmanishola525@gmail.com</a><button class="topbar-call" type="button" onclick="startDndCall()">☎ Call DND</button></div></div><header><div class="shell nav"><a class="brand" href="#" aria-label="DND Foodstuff and Palm Oil home"><img class="brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"></a><nav class="navlinks" aria-label="Main navigation"><a class="nav-home" href="#">⌂ Home</a><a href="#shop">Products⌄</a><a href="#about">About Us</a><a href="#location">Delivery</a><a href="#contact">Contact</a></nav><div class="navactions"><input class="nav-search" id="navProductSearch" type="search" placeholder="Search products…" aria-label="Search products"><button class="iconbtn" type="button" onclick="openCart()" aria-label="Open basket">🛒 <span id="navCount">0</span></button><a class="iconbtn owner-link" href="admin.html" aria-label="Owner dashboard">Owner</a></div></div></header>
 
