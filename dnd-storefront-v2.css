@@ -115,3 +115,19 @@ body[data-dnd-screen="support"] .dnd-help-title{margin-top:10px}
  body[data-dnd-screen="home"] .dnd-reference-wholesale{width:calc(100% - 30px);height:125px;grid-template-columns:44% 56%;margin-bottom:12px}body[data-dnd-screen="home"] .dnd-reference-wholesale>div{padding:9px 10px}body[data-dnd-screen="home"] .dnd-reference-wholesale h2{font-size:17px}body[data-dnd-screen="home"] .dnd-reference-wholesale p{font-size:9px;line-height:1.2;margin-bottom:7px}body[data-dnd-screen="home"] .dnd-reference-wholesale button{font-size:10px;padding:7px 11px}
  body[data-dnd-screen="home"] .dnd-reference-delivery-strip{width:calc(100% - 36px);min-height:70px;padding:8px 10px;gap:8px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip .map-symbol{font-size:30px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip b{font-size:10px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip p{font-size:8px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip>i{height:40px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip .same-day-mini{font-size:17px;gap:5px}body[data-dnd-screen="home"] .dnd-reference-delivery-strip .same-day-mini b{font-size:8px}
 }
+
+
+/* v7: enforce the supplied mobile homepage layout */
+@media(max-width:700px){
+ body[data-dnd-screen="home"] #shop{display:block!important;width:100%!important}
+ body[data-dnd-screen="home"] #shop .dnd-reference-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+ body[data-dnd-screen="home"] #shop #productGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+ body[data-dnd-screen="home"] #shop #productGrid>.product{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;max-width:none!important;overflow:hidden!important;border:1px solid #e1e6e1!important;border-radius:14px!important;background:#fff!important}
+ body[data-dnd-screen="home"] #shop #productGrid .product-photo{display:grid!important;place-items:center!important;width:100%!important;height:105px!important;min-height:105px!important;padding:7px!important;background:#fff!important}
+ body[data-dnd-screen="home"] #shop #productGrid .product-photo img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important}
+ body[data-dnd-screen="home"] #shop #productGrid .product-info{display:block!important;padding:7px 8px 9px!important}
+ body[data-dnd-screen="home"] #about.dnd-reference-wholesale{display:grid!important;grid-template-columns:44% 56%!important;width:calc(100% - 30px)!important;height:125px!important;min-height:125px!important;overflow:hidden!important;border-radius:14px!important}
+ body[data-dnd-screen="home"] #about.dnd-reference-wholesale>img{display:block!important;width:100%!important;height:125px!important;object-fit:cover!important}
+ body[data-dnd-screen="home"] #about.dnd-reference-wholesale>div{display:block!important;padding:9px 10px!important}
+ body[data-dnd-screen="home"] #location.dnd-reference-delivery-strip{display:flex!important}
+}
