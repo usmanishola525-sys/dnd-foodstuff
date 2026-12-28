@@ -272,6 +272,7 @@ FOR EACH ROW EXECUTE FUNCTION public.dnd_record_rider_earning();
 -- Automatic dispatch to the longest-waiting approved online rider when an order arrives.
 CREATE OR REPLACE FUNCTION public.dnd_auto_dispatch_new_order()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $
+
 DECLARE selected_rider uuid;
 BEGIN
   -- Do not dispatch unpaid or unconfirmed orders. Admin confirmation/payment verification triggers dispatch.
