@@ -78,3 +78,17 @@ body[data-dnd-screen="profile"] .dnd-benefits,body[data-dnd-screen="profile"] fo
  body[data-dnd-screen="orders"] .nav-search{display:block!important}
  body[data-dnd-screen="orders"] .dnd-app-location{display:none!important}
 }
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+body{font-family:"Poppins",sans-serif!important}
+button,input,textarea,select{font-family:"Poppins",sans-serif!important}
+.hero h1,body[data-dnd-screen="support"] #contact>.shell:before{font-family:"Playfair Display",serif!important}
+.brand-wordmark,.section h2,.product-info h3,.dnd-help-title,.dnd-orders-head h2{font-family:"Poppins",sans-serif!important}
+.product{border-radius:17px!important}
+.product-photo{height:175px!important;background:#fff!important}
+.product-info{padding:14px!important}
+.product-info h3{font-size:14px!important;font-weight:700!important}
+.dnd-product-writeup{font-size:10px;color:#667266;margin:2px 0 8px}
+.dnd-card-price{font:800 18px "Poppins",sans-serif;color:#087333;margin:8px 0}
+.product .addbtn{min-height:40px!important;border-radius:28px!important;background:#087333!important;font-size:10px!important}
+.product .addbtn:disabled{opacity:.45}
+@media(max-width:680px){.product-photo{height:112px!important}.product-info{padding:8px!important}.product-info h3{font-size:10px!important}.dnd-card-price{font-size:11px;margin:5px 0}.product .addbtn{min-height:29px!important;padding:5px 3px!important;font-size:8px!important}}
