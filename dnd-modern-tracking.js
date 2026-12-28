@@ -41,7 +41,7 @@
    if(eta)eta.textContent=moneyMinutes(r.duration);
    if(distance)distance.textContent=(r.distance/1000).toFixed(1)+' km route';
    if(label)label.textContent='Estimated arrival';
-  }catch(e){const eta=$('dndEtaValue');if(eta)eta.textContent='Updating…';console.warn('DND route ETA:',e);}
+  }catch(e){const eta=$('dndEtaValue'),distance=$('dndEtaDistance'),label=$('dndEtaLabel');if(eta)eta.textContent='Unavailable';if(distance)distance.textContent='—';if(label)label.textContent='Road route unavailable';console.warn('DND route ETA:',e);}
   finally{routeBusy=false;}
  }
  async function renderLive(data){
@@ -56,6 +56,7 @@
   $('dndRiderVehicle').textContent=(data.vehicle_type||'—')+' '+(data.vehicle_plate||'');
   $('dndRiderPhone').innerHTML=data.rider_phone?'<a href="tel:'+safe(data.rider_phone)+'">'+safe(data.rider_phone)+'</a>':'Not available';
   $('dndGpsUpdated').textContent='GPS updated: '+(data.location_updated_at?new Date(data.location_updated_at).toLocaleTimeString():'Just now');
+  if(!destination){const eta=$('dndEtaValue'),label=$('dndEtaLabel');if(eta)eta.textContent='Unavailable';if(label)label.textContent='Delivery address could not be mapped';}
   const point=[lat,lng],map=createMap(lat,lng);if(!map)return;
   if(!riderMarker)riderMarker=L.marker(point,{icon:riderIcon(L),title:'DND delivery rider'}).addTo(map);
   else riderMarker.setLatLng(point);
