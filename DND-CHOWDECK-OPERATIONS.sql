@@ -271,9 +271,14 @@ FOR EACH ROW EXECUTE FUNCTION public.dnd_record_rider_earning();
 
 -- Automatic dispatch to the longest-waiting approved online rider when an order arrives.
 CREATE OR REPLACE FUNCTION public.dnd_auto_dispatch_new_order()
-RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $
 DECLARE selected_rider uuid;
 BEGIN
+  -- Do not dispatch unpaid or unconfirmed orders. Admin confirmation/payment verification triggers dispatch.
+  IF COALESCE(to_jsonb(NEW)->>'order_status','')<>'confirmed'
+     AND COALESCE(to_jsonb(NEW)->>'payment_status','')<>'verified' THEN
+    RETURN NEW;
+  END IF;
   IF EXISTS (SELECT 1 FROM public.delivery_assignments WHERE order_id=NEW.id
     AND status IN ('offered','accepted','arrived_pickup','picked_up','on_the_way')) THEN
     RETURN NEW;
@@ -282,7 +287,7 @@ BEGIN
   FROM public.rider_profiles rp
   WHERE rp.verification_status='approved' AND rp.is_online=true
     AND NOT EXISTS (SELECT 1 FROM public.delivery_assignments da
-      WHERE da.rider_id=rp.user_id AND da.status IN ('accepted','arrived_pickup','picked_up','on_the_way'))
+      WHERE da.rider_id=rp.user_id AND da.status IN ('offered','accepted','arrived_pickup','picked_up','on_the_way'))
   ORDER BY (SELECT max(da.assigned_at) FROM public.delivery_assignments da WHERE da.rider_id=rp.user_id) NULLS FIRST,
     rp.created_at
   LIMIT 1;
@@ -294,8 +299,9 @@ BEGIN
 END $$;
 
 DROP TRIGGER IF EXISTS dnd_auto_dispatch_order_insert ON public.orders;
-CREATE TRIGGER dnd_auto_dispatch_order_insert
-AFTER INSERT ON public.orders
+DROP TRIGGER IF EXISTS dnd_auto_dispatch_order_confirmed ON public.orders;
+CREATE TRIGGER dnd_auto_dispatch_order_confirmed
+AFTER UPDATE OF order_status,payment_status ON public.orders
 FOR EACH ROW EXECUTE FUNCTION public.dnd_auto_dispatch_new_order();
 
 -- Re-offer declined jobs to another eligible online rider.
