@@ -90,7 +90,7 @@ END $$;
 -- FIX: the installed status CHECK constraint predates the current rider workflow.
 -- Keep the delivery states used by the rider portal and preserve any legacy
 -- values already present in this table.
-DO $
+DO $$
 DECLARE
   existing_values text[];
   allowed_values text[];
@@ -122,6 +122,6 @@ BEGIN
     allowed_values
   );
 END
-$;
+$$;
 
 NOTIFY pgrst,'reload schema';
