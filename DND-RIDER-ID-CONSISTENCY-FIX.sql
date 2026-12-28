@@ -29,6 +29,23 @@ BEGIN
 END
 $$;
 
+-- D. Drop the old FK BEFORE converting values. Otherwise PostgreSQL would
+--    reject the update because the new user UUID is not the old referenced id.
+DO $
+DECLARE fk_name text;
+BEGIN
+  FOR fk_name IN
+    SELECT conname
+    FROM pg_constraint
+    WHERE conrelid='public.delivery_assignments'::regclass
+      AND confrelid='public.rider_profiles'::regclass
+      AND contype='f'
+  LOOP
+    EXECUTE format('ALTER TABLE public.delivery_assignments DROP CONSTRAINT %I',fk_name);
+  END LOOP;
+END
+$;
+
 -- B. Convert existing assignments from the old profile primary key (id)
 --    to the authenticated user UUID (user_id). If id is not present, this
 --    simply leaves assignments that already use user_id unchanged.
@@ -63,24 +80,7 @@ $$;
 CREATE UNIQUE INDEX IF NOT EXISTS dnd_rider_profiles_user_id_uidx
 ON public.rider_profiles(user_id);
 
--- D. Replace any delivery_assignments FK to rider_profiles.id with the
---    correct FK to rider_profiles.user_id. RESTRICT is intentional because
---    rider_id is required and must never be nulled by ON DELETE SET NULL.
-DO $$
-DECLARE fk_name text;
-BEGIN
-  FOR fk_name IN
-    SELECT conname
-    FROM pg_constraint
-    WHERE conrelid='public.delivery_assignments'::regclass
-      AND confrelid='public.rider_profiles'::regclass
-      AND contype='f'
-  LOOP
-    EXECUTE format('ALTER TABLE public.delivery_assignments DROP CONSTRAINT %I',fk_name);
-  END LOOP;
-END
-$$;
-
+-- D. Install the correct FK after all existing assignment IDs are converted.
 ALTER TABLE public.delivery_assignments
   ALTER COLUMN rider_id SET NOT NULL;
 
