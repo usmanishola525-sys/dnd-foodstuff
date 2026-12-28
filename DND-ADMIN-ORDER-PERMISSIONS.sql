@@ -90,4 +90,19 @@ CREATE POLICY "DND users can verify own admin access"
 ON public.admin_users FOR SELECT TO authenticated
 USING (user_id = auth.uid());
 
+
+
+-- Bank details are saved with an UPSERT, which also requires INSERT permission.
+-- Only registered DND administrators may create the singleton settings row.
+GRANT INSERT ON TABLE public.store_settings TO authenticated;
+DROP POLICY IF EXISTS "DND admins can insert store settings" ON public.store_settings;
+CREATE POLICY "DND admins can insert store settings"
+ON public.store_settings FOR INSERT TO authenticated
+WITH CHECK (
+  EXISTS (
+    SELECT 1 FROM public.admin_users a
+    WHERE a.user_id = auth.uid()
+  )
+);
+
 NOTIFY pgrst, 'reload schema';
