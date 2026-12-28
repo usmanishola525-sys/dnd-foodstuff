@@ -1042,6 +1042,81 @@ h1,h2,h3,.section h2,.product-info h3,.band h2,.step h3{font-family:"Playfair Di
  #shop .dnd-feed-price-row .tier-add{padding:6px 10px!important}
  .dnd-mobile-dock{background:#fff!important;border-top:1px solid #e5ece6!important;box-shadow:0 -4px 20px rgba(15,57,34,.08)!important}
 }
+
+/* DND unified five-screen storefront rebuild — single consolidated visual layer */
+:root{--dnd-green:#0b5138;--dnd-deep:#073b29;--dnd-mint:#e9f5ee;--dnd-pale:#f6faf7;--dnd-line:#e5ece7;--dnd-gold:#d9ad36}
+html,body{font-family:Inter,Arial,sans-serif!important;background:#fff!important;color:#173b2b}
+h1,h2,h3,.section h2,.product-info h3,.panel h2,.band h2{font-family:"Playfair Display",Georgia,serif!important;letter-spacing:0!important}
+button,input,select,textarea{font-family:Inter,Arial,sans-serif}
+@media(max-width:680px){
+ body{background:#fff!important;padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+ body[data-dnd-screen] main{padding:0 0 calc(92px + env(safe-area-inset-bottom))!important}
+ body[data-dnd-screen] main>section,body[data-dnd-screen] main>.dnd-benefits{display:none!important}
+ body[data-dnd-screen="home"] main>#home,body[data-dnd-screen="home"] main>.dnd-benefits,body[data-dnd-screen="home"] main>#shop,body[data-dnd-screen="home"] main>#about,body[data-dnd-screen="home"] main>#location,body[data-dnd-screen="home"] main>.dnd-promise-section{display:block!important}
+ body[data-dnd-screen="search"] main>#shop,body[data-dnd-screen="orders"] main>#track-order,body[data-dnd-screen="support"] main>#contact,body[data-dnd-screen="profile"] main>#profile{display:block!important}
+ body[data-dnd-screen] main>footer,body[data-dnd-screen] main>.footer-grid,body[data-dnd-screen] header{display:none!important}
+ body[data-dnd-screen] .dnd-app-location{display:flex!important;position:relative;background:#fff;padding:13px 18px;border-bottom:1px solid var(--dnd-line)}
+ .dnd-app-location input{font:500 13px Inter,sans-serif!important}
+ .dnd-app-location button{background:var(--dnd-green)!important;border-radius:22px!important}
+ .dnd-mobile-dock{display:grid!important;position:fixed!important;z-index:9998!important;left:50%!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:calc(100% - 28px)!important;max-width:470px!important;height:68px!important;border:1px solid #e4ebe6!important;border-radius:23px!important;background:rgba(255,255,255,.98)!important;box-shadow:0 8px 28px rgba(9,49,31,.14)!important;padding:5px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .dock-item{font:600 10px Inter,sans-serif!important;color:#78847c!important;border-radius:17px!important}
+ .dock-item .dock-icon{font-size:22px!important;color:#66756c!important}
+ .dock-item.active{background:var(--dnd-mint)!important;color:var(--dnd-green)!important}
+ .dock-item.active .dock-icon{color:var(--dnd-green)!important}
+ body[data-dnd-screen="home"] #home{padding:0!important}
+ body[data-dnd-screen="home"] .hero-backdrop{min-height:310px!important;background-position:center!important}
+ body[data-dnd-screen="home"] .hero-copy-wrap{padding:34px 20px!important}
+ body[data-dnd-screen="home"] .hero-gold-pill{font:700 10px Inter,sans-serif!important;letter-spacing:1px!important;padding:7px 13px!important}
+ body[data-dnd-screen="home"] .hero h1{font:700 clamp(39px,10vw,52px)/1.02 "Playfair Display",Georgia,serif!important;margin:18px 0 12px!important}
+ body[data-dnd-screen="home"] .hero-copy{font:500 13px/1.55 Inter,sans-serif!important}
+ body[data-dnd-screen="home"] .hero-cta .btn{width:auto!important;min-width:145px;border-radius:9px!important;background:var(--dnd-green)!important;color:#fff!important;font:600 12px Inter,sans-serif!important}
+ body[data-dnd-screen="home"] .dnd-benefits{width:calc(100% - 28px)!important;margin:0 auto 14px!important;border-radius:0 0 16px 16px!important;background:var(--dnd-green)!important;padding:14px 8px!important;grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+ body[data-dnd-screen="home"] .dnd-benefits>div{font-size:19px!important;border:0!important;justify-content:flex-start!important;gap:8px!important}
+ body[data-dnd-screen="home"] .dnd-benefits span{font:500 9px/1.3 Inter,sans-serif!important}
+ body[data-dnd-screen="home"] #shop{padding:24px 0!important}
+ body[data-dnd-screen="home"] #shop .section-head{display:block!important;text-align:left!important;padding:0 18px!important}
+ body[data-dnd-screen="home"] #shop .section-head h2{font:700 25px "Playfair Display",Georgia,serif!important}
+ body[data-dnd-screen="home"] #shop .section-head .pill{display:none!important}
+ body[data-dnd-screen="home"] #shop .sub{font:400 11px/1.5 Inter,sans-serif!important}
+ body[data-dnd-screen="home"] #shop .catalog-tools{display:none!important}
+ body[data-dnd-screen="home"] #shop .dnd-search-extras{padding:0 18px 15px!important}
+ body[data-dnd-screen="home"] #shop .dnd-search-extras h3{font:600 13px Inter,sans-serif!important}
+ body[data-dnd-screen="home"] #shop .dnd-categories{gap:9px!important;padding:0 18px 17px!important}
+ body[data-dnd-screen="home"] #shop .dnd-category{flex-basis:83px!important;border:1px solid var(--dnd-line)!important;border-radius:13px!important;background:var(--dnd-pale)!important;font:600 10px/1.5 Inter,sans-serif!important;color:var(--dnd-green)!important;padding:12px 5px!important}
+ body[data-dnd-screen="home"] #shop .product-grid,body[data-dnd-screen="search"] #shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;padding:0 14px!important}
+ body[data-dnd-screen="home"] #shop .product-photo,body[data-dnd-screen="search"] #shop .product-photo{height:132px!important}
+ .product{border:1px solid var(--dnd-line)!important;border-radius:13px!important;box-shadow:none!important}
+ .product-info{padding:10px!important}
+ .product-info h3{font:600 13px/1.3 Inter,sans-serif!important}
+ .product-info .muted{font:400 9px Inter,sans-serif!important}
+ .prices{gap:5px!important;margin:9px 0!important}
+ .prices>div{padding:7px!important;background:#f2f8f3!important;border:0!important}
+ .prices small{font:600 7px Inter,sans-serif!important}
+ .prices b{font:700 11px Inter,sans-serif!important;color:var(--dnd-green)!important}
+ .addbtn{min-height:36px!important;padding:8px!important;border-radius:8px!important;background:var(--dnd-green)!important;font:600 9px Inter,sans-serif!important}
+ body[data-dnd-screen="search"] #shop{padding-top:20px!important}
+ body[data-dnd-screen="search"] #shop .section-head{padding:0 18px!important}
+ body[data-dnd-screen="search"] #shop .catalog-tools{padding:0 14px!important}
+ body[data-dnd-screen="search"] #shop .search{border-radius:10px!important;border-color:var(--dnd-line)!important;font:400 12px Inter,sans-serif!important}
+ body[data-dnd-screen="orders"] #track-order,body[data-dnd-screen="support"] #contact,body[data-dnd-screen="profile"] #profile{padding:22px 0 30px!important;background:#fff!important}
+ body[data-dnd-screen="orders"] #track-order .shell,body[data-dnd-screen="support"] #contact .shell,body[data-dnd-screen="profile"] #profile .shell{width:100%!important;padding:0 17px!important}
+ .dnd-orders-head h2,.dnd-help-title{font:700 24px "Playfair Display",Georgia,serif!important;color:var(--dnd-green)!important}
+ .dnd-order-tabs{display:flex!important;gap:8px!important;margin:15px 0!important}
+ .dnd-order-tabs button{flex:1;border:1px solid var(--dnd-line)!important;border-radius:9px!important;background:#fff!important;color:#68766e!important;padding:11px!important;font:600 11px Inter,sans-serif!important}
+ .dnd-order-tabs button.active{background:var(--dnd-green)!important;color:#fff!important;border-color:var(--dnd-green)!important}
+ .dnd-orders-history,.dnd-order-panel,.dnd-help-card,.dnd-support-action,.dnd-profile-group{border-radius:12px!important;border-color:var(--dnd-line)!important}
+ .dnd-help-card h3{background:var(--dnd-mint)!important;color:var(--dnd-green)!important;font:600 13px Inter,sans-serif!important}
+ .dnd-help-card details{font:500 12px Inter,sans-serif!important}
+ .dnd-support-action{background:#fff!important;border:1px solid var(--dnd-line)!important;border-radius:12px!important}
+ .dnd-support-action.primary{background:var(--dnd-green)!important;color:#fff!important}
+ .dnd-profile-top{background:var(--dnd-pale)!important;border-radius:15px!important;margin:0 0 16px!important;padding:24px 16px!important}
+ .dnd-profile-top h2{font:700 21px "Playfair Display",Georgia,serif!important}
+ .dnd-profile-group{margin:0 0 13px!important;border:1px solid var(--dnd-line)!important;overflow:hidden}
+ .dnd-profile-group h3{background:#f5f8f5!important;font:600 12px Inter,sans-serif!important;padding:13px 15px!important}
+ .dnd-profile-link{font:500 12px Inter,sans-serif!important;padding:14px 15px!important}
+ .chat-panel{z-index:10001!important}
+}
+
 </style></head><body data-dnd-screen="home">
 <div class="dnd-topbar"><div class="shell"><span>🛡 Trusted &amp; Reliable</span><span>🚚 Fast Delivery Nationwide &amp; Worldwide</span><a href="mailto:usmanishola525@gmail.com">✉ usmanishola525@gmail.com</a><button class="topbar-call" type="button" onclick="startDndCall()">☎ Call DND</button></div></div><header><div class="shell nav"><a class="brand" href="#" aria-label="DND Foodstuff and Palm Oil home"><img class="brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"></a><nav class="navlinks" aria-label="Main navigation"><a class="nav-home" href="#">⌂ Home</a><a href="#shop">Products⌄</a><a href="#about">About Us</a><a href="#location">Delivery</a><a href="#contact">Contact</a></nav><div class="navactions"><input class="nav-search" id="navProductSearch" type="search" placeholder="Search products…" aria-label="Search products"><button class="iconbtn" type="button" onclick="openCart()" aria-label="Open basket">🛒 <span id="navCount">0</span></button><a class="iconbtn owner-link" href="admin.html" aria-label="Owner dashboard">Owner</a></div></div></header>
 
@@ -1383,6 +1458,31 @@ loadStoreProducts();recordWebsiteVisit();
     openDndChatDirectly();
   },true);
   window.openDndSupportChat=openDndChatDirectly;
+})();
+</script>
+
+<script id="dnd-consolidated-screen-controller">
+(function(){
+ const valid=['home','search','orders','support','profile'];
+ function show(screen){
+  if(!valid.includes(screen))return;
+  document.body.setAttribute('data-dnd-screen',screen);
+  document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.dock===screen));
+  if(screen==='orders'&&typeof window.dndUpdateCartScreen==='function')window.dndUpdateCartScreen();
+  window.scrollTo({top:0,behavior:'instant'});
+  if(screen==='search')setTimeout(()=>document.getElementById('productSearch')?.focus({preventScroll:true}),180);
+ }
+ document.addEventListener('click',function(e){
+  const dock=e.target.closest('.dock-item');
+  if(dock){e.preventDefault();e.stopImmediatePropagation();show(dock.dataset.dock);}
+  const goto=e.target.closest('[data-dnd-goto]');
+  if(goto){e.preventDefault();show(goto.dataset.dndGoto);}
+  if(e.target.closest('#dndExploreProducts'))show('search');
+  if(e.target.closest('#dndLiveChatButton,#dndProfileChatLink,#dndBulkChatButton'))show('support');
+ },true);
+ document.addEventListener('DOMContentLoaded',()=>show('home'));
+ show('home');
+ window.dndShowScreen=show;
 })();
 </script>
 </body></html>
