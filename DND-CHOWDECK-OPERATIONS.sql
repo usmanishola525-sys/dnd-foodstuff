@@ -14,6 +14,11 @@ CREATE TABLE IF NOT EXISTS public.rider_locations (
   CONSTRAINT dnd_rider_location_lng CHECK (longitude BETWEEN -180 AND 180)
 );
 
+-- Existing installations may already have this table without the GPS metadata columns.
+ALTER TABLE public.rider_locations
+  ADD COLUMN IF NOT EXISTS heading double precision,
+  ADD COLUMN IF NOT EXISTS speed double precision;
+
 CREATE TABLE IF NOT EXISTS public.delivery_messages (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   assignment_id uuid NOT NULL REFERENCES public.delivery_assignments(id) ON DELETE CASCADE,
