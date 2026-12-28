@@ -13,6 +13,10 @@ CREATE TABLE IF NOT EXISTS public.rider_profiles (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Backward-compatible repair: add this field if rider_profiles existed from an earlier setup.
+ALTER TABLE public.rider_profiles
+  ADD COLUMN IF NOT EXISTS verification_status text NOT NULL DEFAULT 'pending';
+
 CREATE TABLE IF NOT EXISTS public.delivery_assignments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
