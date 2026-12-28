@@ -110,3 +110,16 @@ body[data-dnd-screen="support"] .dnd-help-title{margin-top:10px}
  body[data-dnd-screen="home"] .dnd-reference-shop .addbtn{font-size:8px!important;min-height:28px!important}
  body[data-dnd-screen="home"] .dnd-wholesale-panel{background-image:linear-gradient(90deg,rgba(5,67,32,.08),rgba(5,67,32,.96) 46%),url('https://ambeterra.com/uploads/products/ir64-rice.png'),url('https://favyafricanmarket.com/cdn/shop/files/2D3439A3-71E4-4F06-9B51-CEEBBE9A3C85.png?v=1739657778&width=1445')!important;background-repeat:no-repeat!important;background-position:left center,right 10% center,right 45% center!important;background-size:55% 100%,32% 100%,22% 100%!important}
 }
+
+/* Clean, non-overlapping reference artwork: one photo per banner */
+@media(max-width:700px){
+ body[data-dnd-screen="home"] header{display:block!important;visibility:visible!important;opacity:1!important}
+ body[data-dnd-screen="home"] header .nav{display:flex!important}
+ body[data-dnd-screen="home"] .dnd-reference-search{display:flex!important}
+ body[data-dnd-screen="home"] .dnd-reference-hero{background-color:#064321!important;background-image:linear-gradient(90deg,rgba(4,65,31,.96) 0%,rgba(4,65,31,.84) 43%,rgba(4,65,31,.04) 100%),url('https://mondaymarket.online/assets/hero-products-_6AlacvB.jpg')!important;background-repeat:no-repeat!important;background-position:center,right center!important;background-size:cover,62% 100%!important}
+ body[data-dnd-screen="home"] .dnd-reference-hero .hero-backdrop{background:transparent!important}
+ body[data-dnd-screen="home"] .dnd-reference-wholesale .dnd-wholesale-panel{background-color:#075c2d!important;background-image:linear-gradient(90deg,rgba(5,67,32,.10) 0%,rgba(5,67,32,.96) 49%,rgba(5,67,32,.98) 100%),url('https://kmcintercontinental.com/assets/service-1-Cd-kTrq5.png')!important;background-repeat:no-repeat!important;background-position:center,left center!important;background-size:cover,52% 100%!important}
+ body[data-dnd-screen="home"] .dnd-reference-shop .product-grid{min-height:0!important}
+ body[data-dnd-screen="home"] .dnd-reference-shop .dnd-static-starter .product-photo img{object-fit:contain!important}
+ body[data-dnd-screen="home"] .dnd-reference-shop .dnd-static-starter .addbtn{opacity:.65!important}
+}
