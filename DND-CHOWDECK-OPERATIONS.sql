@@ -239,14 +239,12 @@ BEGIN
     OR p_account_number !~ '^[0-9]{8,20}$' THEN RAISE EXCEPTION 'Enter a valid amount and bank details'; END IF;
   SELECT COALESCE(sum(net_earning),0) INTO available_amount
     FROM public.rider_earnings WHERE rider_id=auth.uid() AND status='available';
-  IF p_amount>available_amount THEN RAISE EXCEPTION 'Requested amount exceeds your available earnings'; END IF;
+  IF p_amount<>available_amount THEN RAISE EXCEPTION 'For this first release, request your full available balance: %', available_amount; END IF;
   INSERT INTO public.rider_payout_requests(rider_id,amount,bank_name,account_name,account_number)
     VALUES(auth.uid(),p_amount,trim(p_bank_name),trim(p_account_name),trim(p_account_number))
     RETURNING id INTO payout_id;
   UPDATE public.rider_earnings SET status='requested'
-    WHERE rider_id=auth.uid() AND status='available'
-      AND id IN (SELECT id FROM public.rider_earnings WHERE rider_id=auth.uid()
-        AND status='available' ORDER BY created_at LIMIT 100000);
+    WHERE rider_id=auth.uid() AND status='available';
   RETURN payout_id;
 END $$;
 
