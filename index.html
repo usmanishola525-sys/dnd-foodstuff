@@ -1333,7 +1333,7 @@ async function suggestDeliveryAddresses(query){
  addressSuggestions.hidden=false;
  addressSuggestions.innerHTML='<div class="address-suggestion-status">Searching exact street and house-number matches…</div>';
  const localQuery=/ado[- ]?ekiti|ekiti|nigeria/i.test(query)?query:query+', Ado-Ekiti, Ekiti State, Nigeria';
- const houseNumber=(query.match(/^\\s*(\\d+[a-zA-Z]?)\\b/)||[])[1]?.toLowerCase();
+ const houseNumber=(query.match(/^\s*(\d+[a-zA-Z]?)\b/)||[])[1]?.toLowerCase();
  try{
   let items=[];
   try{
@@ -1505,7 +1505,7 @@ syncPaymentDetails();
 function calculateOrderAmount(orderType,paymentMethod){let subtotal=0;let missing=[];for(const [name,quantity] of Object.entries(basket)){const p=(window.storeProducts||[]).find(x=>x.name===name);const raw=p?(orderType==='wholesale'?(p.wholesale_price??p.retail_price):p.retail_price):null;if(raw==null||!Number.isFinite(Number(raw))){missing.push(name);}else subtotal+=Number(raw)*quantity;}const transferFee=paymentMethod==='Bank transfer'?50:0;const delivery=deliveryDistanceKm===null?400:storeDeliveryFee;return {subtotal,delivery,transferFee,total:subtotal+delivery+transferFee,missing,deliveryPending:deliveryDistanceKm===null};}
 async function geocodeAddress(q){
  const localQuery=/ado[- ]?ekiti|ekiti|nigeria/i.test(q)?q:q+', Ado-Ekiti, Ekiti State, Nigeria';
- const houseNumber=(q.match(/^\\s*(\\d+[a-zA-Z]?)\\b/)||[])[1]?.toLowerCase();
+ const houseNumber=(q.match(/^\s*(\d+[a-zA-Z]?)\b/)||[])[1]?.toLowerCase();
  const cacheKey='dnd_geo_'+localQuery.toLowerCase().replace(/[^a-z0-9]+/g,'_');
  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&Date.now()-cached.savedAt<7*24*60*60*1000&&Number.isFinite(cached.lat)&&Number.isFinite(cached.lon)&&(!houseNumber||cached.houseNumber===houseNumber))return {lat:cached.lat,lon:cached.lon};}catch(e){}
  let candidates=[];
