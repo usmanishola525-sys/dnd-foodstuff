@@ -65,3 +65,10 @@ body[data-dnd-screen="support"] .dnd-help-title{margin-top:10px}
  body[data-dnd-screen="home"] .dnd-delivery-truck{border-left:1px solid #a8c9a7;padding-left:9px;font-size:19px;display:flex;align-items:center;gap:5px}
  body[data-dnd-screen="home"] .dnd-delivery-truck b{font-size:8px}
 }
+
+@media(max-width:700px){
+ body[data-dnd-screen="home"] .dnd-reference-search{width:calc(100% - 28px);height:43px;margin:5px auto 9px;border:1px solid #d9dfda;border-radius:13px;background:#f7f8f7;display:flex;align-items:center;gap:10px;padding:0 13px;color:#075c2d}
+ body[data-dnd-screen="home"] .dnd-reference-search span{font-size:23px}
+ body[data-dnd-screen="home"] .dnd-reference-search input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:12px}
+ body[data-dnd-screen="home"] .dnd-reference-categories .dnd-category img{width:48px;height:42px;object-fit:contain}
+}
