@@ -59,4 +59,35 @@ WITH CHECK (
   )
 );
 
+
+-- Product catalogue: customers may read products; only registered DND admins may change them.
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON TABLE public.products TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.products TO authenticated;
+
+DROP POLICY IF EXISTS "DND admins manage products" ON public.products;
+CREATE POLICY "DND admins manage products"
+ON public.products FOR ALL TO authenticated
+USING (
+  EXISTS (
+    SELECT 1 FROM public.admin_users a
+    WHERE a.user_id = auth.uid()
+  )
+)
+WITH CHECK (
+  EXISTS (
+    SELECT 1 FROM public.admin_users a
+    WHERE a.user_id = auth.uid()
+  )
+);
+
+-- Let a signed-in user verify only their own admin registration.
+ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON TABLE public.admin_users TO authenticated;
+
+DROP POLICY IF EXISTS "DND users can verify own admin access" ON public.admin_users;
+CREATE POLICY "DND users can verify own admin access"
+ON public.admin_users FOR SELECT TO authenticated
+USING (user_id = auth.uid());
+
 NOTIFY pgrst, 'reload schema';
