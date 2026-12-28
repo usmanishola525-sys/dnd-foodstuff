@@ -135,6 +135,39 @@ tbody tr:hover{background:#f7fbf8}
 @media(max-width:760px){.top{padding:13px 14px}.top .admin-brand-logo{max-height:65px}.box,.card{padding:14px}.box h2{font-size:16px}.card strong{font-size:19px}}
 /* Order list: readable stacked order cards on phones */
 @media(max-width:760px){#orders-section>div[style*="overflow-x"]{overflow:visible!important;border:0!important}#orders-section table{min-width:0!important;width:100%;border-collapse:separate;border-spacing:0 12px}#orders-section thead{display:none}#orders-section tbody,#orders-section tr,#orders-section td{display:block;width:100%}#orders-section tbody tr{background:#fff;border:1px solid #e1ebe5;border-radius:13px;overflow:hidden;box-shadow:0 4px 14px rgba(15,66,44,.05);margin:0 0 13px}#orders-section td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:10px 12px;border-bottom:1px solid #edf1ed;overflow-wrap:anywhere;font-size:12px}#orders-section td:before{font-size:10px;font-weight:800;color:#66786d;text-transform:uppercase;letter-spacing:.3px}#orders-section td:nth-child(1):before{content:'Received'}#orders-section td:nth-child(2):before{content:'Customer'}#orders-section td:nth-child(3):before{content:'Address'}#orders-section td:nth-child(4):before{content:'Items'}#orders-section td:nth-child(5):before{content:'Payment method'}#orders-section td:nth-child(6):before{content:'Payment'}#orders-section td:nth-child(7):before{content:'Delivery fee'}#orders-section td:nth-child(8):before{content:'Order status'}#orders-section td:nth-child(9):before{content:'Action'}#orders-section td:last-child{border-bottom:0}#orders-section td select,#orders-section td button{width:100%;max-width:none}#orders-section .order-tools{grid-template-columns:1fr 1fr}#orders-section .order-tools input{grid-column:1/-1}}
+
+/* DND ADMIN V16 — fresh green operations dashboard */
+:root{--dnd-green:#08784f;--dnd-deep:#06452f;--dnd-pale:#eaf5ee;--dnd-border:#d6e8dc}
+html,body{background:#eaf3ed!important}
+body{background:linear-gradient(145deg,#e6f2e9 0%,#f2f7f2 48%,#e7f1e9 100%)!important;color:#173b2b!important}
+.top{background:linear-gradient(105deg,#06452f 0%,#08784f 62%,#119565 100%)!important;border:0!important;box-shadow:0 8px 26px rgba(5,65,43,.18)!important}
+.top>div>div{color:#d6eee0!important}
+.top .admin-brand-logo{filter:brightness(0) invert(1);max-height:58px}
+#logout{background:#fff!important;color:#075638!important;border-color:#d5eee0!important}
+#app.wrap{padding-bottom:28px}
+.admin-nav{background:rgba(234,243,237,.94)!important;border-radius:0 0 15px 15px}
+.admin-nav a{background:#fff!important;border-color:#d4e6da!important;color:#19583d!important;box-shadow:0 2px 7px rgba(14,74,47,.04)}
+.admin-nav a:first-child,.admin-nav a:hover{background:#08784f!important;border-color:#08784f!important;color:#fff!important}
+.box,.card,.login{background:#fff!important;border-color:#dce9df!important;box-shadow:0 7px 24px rgba(9,65,42,.065)!important}
+.box{border-radius:16px!important}
+.box h2{color:#075638!important}
+#overview .card{border-top:3px solid #0b8658!important;background:linear-gradient(155deg,#fff,#f7fbf8)!important}
+.card strong{color:#075638!important}
+.notice{background:#e4f3e9!important;border-color:#c9e5d3!important;color:#20583c!important}
+.btn{background:#08784f!important;border-color:#08784f!important}
+.btn:hover{background:#065b3c!important;border-color:#065b3c!important}
+.btn.secondary{background:#eef7f1!important;border-color:#d5e8dc!important;color:#15583d!important}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:#0b8658!important;box-shadow:0 0 0 3px rgba(11,134,88,.13)!important}
+.order-summary>div,.inventory-summary>div{background:#f0f8f3!important;border-color:#d8e9de!important}
+.order-summary strong,.inventory-summary strong{color:#08784f!important}
+.order-tools input:focus,.order-tools select:focus,.inventory-tools input:focus,.inventory-tools select:focus{outline:0;border-color:#0b8658;box-shadow:0 0 0 3px rgba(11,134,88,.12)}
+th{background:#eaf5ee!important;color:#17573b!important}
+tbody tr:hover{background:#f1f8f3!important}
+#chatThreads>div{background:#f8fcf9!important;border-color:#d9e9de!important}
+#login{border-top:4px solid #08784f!important}
+a{color:#08784f}
+@media(max-width:760px){.top .admin-brand-logo{max-height:48px}.admin-nav{background:rgba(234,243,237,.97)!important}}
+
 </style></head><body>
 <div class="top"><div><img class="admin-brand-logo" src="dnd-foodstuff-logo.svg" alt="DND Foodstuff &amp; Palm Oil — Dreams Never Die"><div>Private owner dashboard · DND Multipurpose Company Ltd.</div></div><button id="logout" class="btn secondary" style="display:none">Sign out</button></div>
 <div id="login" class="box login"><h2>Owner sign in</h2><p class="muted">Sign in with the Gmail account registered in DND-Foodstuff Supabase Authentication.</p><label class="field" for="email">Email</label><input id="email" type="email" autocomplete="username" style="width:100%"><label class="field" for="password">Password</label><input id="password" type="password" autocomplete="current-password" style="width:100%"><p><button id="signin" class="btn">Sign in</button></p><div id="loginMsg" class="muted" role="status"></div></div>
