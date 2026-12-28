@@ -84,18 +84,21 @@
  const originalTrack=window.trackCustomerOrder;
  window.trackCustomerOrder=async function(){
   const id=$('trackOrderId')?.value.trim(),token=$('trackOrderToken')?.value.trim();
+  const result=await originalTrack.apply(this,arguments);
   if(id&&token){
    try{
     const {data,error}=await supabaseClient.rpc('get_customer_order',{p_order_id:id,p_tracking_token:token});
     if(!error&&data){
      const old=JSON.parse(localStorage.getItem('dnd_last_order')||'{}');
-     const address=data.delivery_address||data.customer_address||data.address||old.deliveryAddress||'';
+     const address=data.delivery_address||data.customer_address||data.address||'';
      localStorage.setItem('dnd_last_order',JSON.stringify({orderId:id,trackingToken:token,deliveryAddress:address}));
      destination=null;lastRouteAt=0;
+     if(address)await getDestination(address);
+     await refresh();
     }
    }catch(e){console.warn('DND destination lookup',e);}
   }
-  return originalTrack.apply(this,arguments);
+  return result;
  };
  window.refreshLiveDelivery=refresh;
  const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(link);
