@@ -117,9 +117,11 @@ BEGIN
     EXECUTE format('ALTER TABLE public.delivery_assignments DROP CONSTRAINT %I', constraint_name);
   END LOOP;
 
-  ALTER TABLE public.delivery_assignments
-    ADD CONSTRAINT delivery_assignments_status_check
-    CHECK (status = ANY (allowed_values));
-END $;
+  EXECUTE format(
+    'ALTER TABLE public.delivery_assignments ADD CONSTRAINT delivery_assignments_status_check CHECK (status = ANY (%L::text[]))',
+    allowed_values
+  );
+END
+$;
 
 NOTIFY pgrst,'reload schema';
