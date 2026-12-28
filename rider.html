@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c6848"><title>DND Rider — Delivery Partner</title>
+<style>
+:root{--green:#0c6848;--deep:#08452f;--mint:#edf7f1;--ink:#17251e;--muted:#718078;--line:#e3ebe5;--white:#fff;--red:#a72d2d;--gold:#e8b83f}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px max(18px,calc((100vw - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;color:var(--deep)}.mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+main{width:min(900px,calc(100% - 28px));margin:24px auto 60px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 8px 26px #123c2810}
+h1{font-size:26px;letter-spacing:-.7px;margin:0 0 6px}h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px}.field{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}
+input,select{width:100%;border:1px solid #dce7df;border-radius:10px;padding:12px;font:inherit;min-height:44px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:12px 16px;font:700 13px inherit;min-height:43px;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.light{background:var(--mint);color:var(--deep)}.btn.red{background:#fff0f0;color:var(--red)}
+.status{display:inline-flex;padding:5px 10px;border-radius:30px;background:var(--mint);color:var(--deep);font-size:11px;font-weight:800}
+.job{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.jobtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.job p{margin:8px 0;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}
+.hidden{display:none!important}.msg{padding:10px 12px;border-radius:9px;background:var(--mint);color:var(--deep);font-size:12px;margin:10px 0}.msg.error{background:#fff0f0;color:var(--red)}
+@media(max-width:560px){main{margin-top:14px}.panel{padding:17px;border-radius:15px}.grid{grid-template-columns:1fr}h1{font-size:23px}header{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">D</div><div>DND RIDER<small>Delivery partner portal</small></div></div><button id="logout" class="btn light hidden">Sign out</button></header>
+<main>
+<section id="auth" class="panel"><h1>Ride with DND</h1><p class="muted">Apply to become a DND delivery partner or sign in to manage your deliveries.</p>
+<div class="grid"><div><label class="field" for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div><div><label class="field" for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div></div>
+<div id="application">
+<h2 style="margin-top:22px">Rider application</h2>
+<div class="grid"><div><label class="field" for="fullName">Full name</label><input id="fullName" autocomplete="name"></div><div><label class="field" for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"></div><div><label class="field" for="vehicle">Vehicle type</label><select id="vehicle"><option value="motorcycle">Motorcycle</option><option value="bicycle">Bicycle</option><option value="car">Car</option><option value="van">Van</option></select></div><div><label class="field" for="plate">Plate number (if applicable)</label><input id="plate"></div></div>
+<div class="actions"><button id="apply" class="btn">Create account & apply</button><button id="login" class="btn light">Sign in</button></div>
+</div><div id="authMsg" class="muted" role="status"></div></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="jobtop"><div><h1>Rider dashboard</h1><div id="riderName" class="muted"></div></div><span id="approval" class="status">Checking status</span></div>
+<div id="pendingNote" class="msg hidden">Your application is awaiting DND approval. You can sign in, but delivery requests and going online are locked until approval.</div>
+<div id="approvedControls" class="hidden" style="margin-top:16px"><div class="jobtop"><div><strong>Availability</strong><div class="muted">Go online to receive delivery assignments.</div></div><button id="presence" class="btn">Go online</button></div></div>
+</div>
+<div class="panel"><div class="jobtop"><div><h2>Your deliveries</h2><p class="muted">New assignments and active deliveries appear here.</p></div><button id="refresh" class="btn light">Refresh</button></div><div id="jobs"><p class="muted">Loading deliveries…</p></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id);const client=window.supabase.createClient(window.DND_SUPABASE_URL,window.DND_SUPABASE_PUBLISHABLE_KEY);let profile=null,online=false,channel=null;
+function say(t,error=false){$('authMsg').textContent=t;$('authMsg').className=error?'msg error':'msg'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadProfile(){const {data,error}=await client.from('rider_profiles').select('*').eq('user_id',(await client.auth.getUser()).data.user.id).maybeSingle();if(error)throw error;profile=data;if(!profile){$('auth').classList.remove('hidden');$('dashboard').classList.add('hidden');say('No rider application was found for this account. Sign out and submit an application.',true);return}
+$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('riderName').textContent=profile.full_name+' · '+profile.phone;$('approval').textContent=profile.verification_status.toUpperCase();$('pendingNote').classList.toggle('hidden',profile.verification_status==='approved');$('approvedControls').classList.toggle('hidden',profile.verification_status!=='approved');online=!!profile.is_online;$('presence').textContent=online?'Go offline':'Go online';$('presence').className=online?'btn light':'btn';await loadJobs();subscribe()}
+async function loadJobs(){const {data,error}=await client.rpc('dnd_rider_my_deliveries');if(error){$('jobs').textContent='Could not load deliveries: '+error.message;return}const jobs=Array.isArray(data)?data:[];$('jobs').innerHTML=jobs.length?jobs.map(j=>{const next={offered:['Accept','accepted'],accepted:['Arrived at pickup','arrived_pickup'],arrived_pickup:['Confirm pickup','picked_up'],picked_up:['Start delivery','on_the_way'],on_the_way:['Confirm delivered','delivered']}[j.status];return '<article class="job"><div class="jobtop"><strong>Order #'+esc(String(j.order_id).slice(0,8))+'</strong><span class="status">'+esc(j.status.replaceAll('_',' '))+'</span></div><p><b>Customer:</b> '+esc(j.customer_name)+'</p><p><b>Drop-off:</b> '+esc(j.delivery_address)+'</p><p><b>Phone:</b> '+esc(j.customer_phone||'Not provided')+'</p><p><b>Items:</b> '+(Array.isArray(j.items)?j.items.map(x=>esc(x.name)+' × '+esc(x.quantity)).join(', '):'—')+'</p><div class="actions">'+(next?'<button class="btn" data-step="'+esc(j.assignment_id)+'" data-status="'+next[1]+'">'+next[0]+'</button>':'')+(j.status==='offered'?'<button class="btn red" data-step="'+esc(j.assignment_id)+'" data-status="cancelled">Decline</button>':'')+(j.customer_phone?'<a class="btn light" style="text-align:center;text-decoration:none" href="tel:'+esc(j.customer_phone)+'">Call customer</a>':'')+'</div></article>'}).join(''):'<p class="muted">No active delivery assignments yet.</p>'}
+async function refresh(){try{await loadProfile()}catch(e){say(e.message,true)}}
+$('apply').addEventListener('click',async()=>{const email=$('email').value.trim(),password=$('password').value,full_name=$('fullName').value.trim(),phone=$('phone').value.trim(),vehicle_type=$('vehicle').value,vehicle_plate=$('plate').value.trim();if(!email||password.length<8||full_name.length<2||phone.length<7){say('Enter your email, a password of at least 8 characters, full name and valid phone number.',true);return}$('apply').disabled=true;say('Creating your rider account…');const {data,error}=await client.auth.signUp({email,password});if(error){say(error.message,true);$('apply').disabled=false;return}if(!data.session){say('Account created. Verify your email, then sign in and complete your rider application.');$('apply').disabled=false;return}const ins=await client.from('rider_profiles').insert({user_id:data.user.id,full_name,phone,vehicle_type,vehicle_plate:vehicle_plate||null});if(ins.error){say('Account created, but application could not be saved: '+ins.error.message,true);$('apply').disabled=false;return}say('Application submitted. DND will review your details.');await refresh();$('apply').disabled=false});
+$('login').addEventListener('click',async()=>{const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(error.message,true);return}await refresh()});
+$('logout').addEventListener('click',async()=>{if(channel)await client.removeChannel(channel);await client.auth.signOut();location.reload()});
+$('presence').addEventListener('click',async()=>{const {data,error}=await client.rpc('dnd_rider_set_presence',{p_online:!online});if(error){alert(error.message);return}online=!!data;$('presence').textContent=online?'Go offline':'Go online';$('presence').className=online?'btn light':'btn'});
+$('refresh').addEventListener('click',loadJobs);
+$('jobs').addEventListener('click',async e=>{const b=e.target.closest('[data-step]');if(!b)return;b.disabled=true;const {error}=await client.rpc('dnd_rider_update_delivery',{p_assignment_id:b.dataset.step,p_status:b.dataset.status});if(error){alert(error.message);b.disabled=false;return}await loadJobs()});
+function subscribe(){if(channel)return;channel=client.channel('dnd-rider-'+profile.user_id).on('postgres_changes',{event:'*',schema:'public',table:'delivery_assignments',filter:'rider_id=eq.'+profile.user_id},()=>loadJobs()).subscribe()}
+client.auth.getSession().then(async({data})=>{if(data.session)await refresh()});
+client.auth.onAuthStateChange((_event,session)=>{if(session)refresh()});
+})();
+</script>
+</body></html>
