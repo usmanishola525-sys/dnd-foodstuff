@@ -178,29 +178,13 @@ async function loadStoreProducts(){
 async function refreshCheckoutBankDetails(){const r=await supabaseClient.from('store_settings').select('bank_name,bank_account_name,bank_account_number').eq('id',1).maybeSingle();if(!r.error&&r.data){bankSettings={bank_name:r.data.bank_name||'',bank_account_name:r.data.bank_account_name||'',bank_account_number:r.data.bank_account_number||''};}renderBankDetails();}
 function copyBankAccount(button){const account=bankSettings.bank_account_number;if(!account)return;const copied=()=>{if(button){const original=button.textContent;button.textContent='Copied ✓';button.classList.add('copied');setTimeout(()=>{button.textContent=original;button.classList.remove('copied');},1800);}};const fallback=()=>{const field=document.createElement('textarea');field.value=account;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{if(document.execCommand('copy'))copied();else alert('Please select and copy the account number manually.');}catch(e){alert('Please select and copy the account number manually.');}field.remove();};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(account).then(copied).catch(fallback);}else fallback();}
 function renderBankDetails(){const d=document.getElementById('bankInfo');if(bankSettings.bank_name&&bankSettings.bank_account_name&&bankSettings.bank_account_number){d.innerHTML='<div class="muted">'+escapeStore(bankSettings.bank_name)+'</div><div class="acct">'+escapeStore(bankSettings.bank_account_number)+'</div><button type="button" class="copy-account" onclick="copyBankAccount(this)">Copy account number</button><div><b>'+escapeStore(bankSettings.bank_account_name)+'</b></div>';}else d.innerHTML='<b>Account details not available yet.</b><p class="muted">Please call DND on +234 913 283 2020 before making a transfer. Do not send money to an unverified account.</p>';}
-function dndProductFallbackImage(p){
- const label=((p&&p.name)||'').toLowerCase()+' '+((p&&p.category)||'').toLowerCase();
- const images=[
-  [/palm.?oil|red oil/i,'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=85'],
-  [/rice/i,'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=85'],
-  [/beans|bean/i,'https://images.unsplash.com/photo-1515543904379-3d75706b2f5e?auto=format&fit=crop&w=800&q=85'],
-  [/garri|cassava/i,'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=85'],
-  [/yam/i,'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=800&q=85'],
-  [/maize|corn/i,'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=85'],
-  [/groundnut|peanut/i,'https://images.unsplash.com/photo-1567892737950-30c4db37cd89?auto=format&fit=crop&w=800&q=85'],
-  [/flour|wheat/i,'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=800&q=85'],
-  [/spice|pepper|tomato/i,'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85']
- ];
- const match=images.find(([pattern])=>pattern.test(label));
- return match?match[1]:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85';
-}
 function renderProducts(){
  const q=(document.getElementById('productSearch')?.value||'').toLowerCase();
  const products=(window.storeProducts||[]).filter(p=>(activeFilter==='all'||(activeFilter==='Oils'?/oil/i.test(p.category||p.name):activeFilter==='Foodstuff'?!/oil/i.test(p.category||p.name):true))&&((p.name+' '+(p.category||'')).toLowerCase().includes(q)));
  const money=v=>v==null?'Price on request':'₦'+Number(v).toLocaleString('en-NG');
  document.getElementById('productGrid').innerHTML=products.map(p=>{
   const stock=Number(p.stock_quantity||0);
-  return '<article class="product dnd-feed-product" data-product-detail="'+escapeStore(p.id)+'"><div class="product-photo">'+'<img src="'+escapeStore(p.image_url||dndProductFallbackImage(p))+'" alt="'+escapeStore(p.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=dndProductFallbackImage({name:"foodstuff"})">'+'<span class="stocktag">'+(stock>0?'Available':'Check availability')+'</span></div><div class="product-info"><h3>'+escapeStore(p.name)+'</h3><p class="dnd-product-writeup">'+escapeStore(p.description||p.unit||p.category||'Quality foodstuff, carefully selected for your home and business.')+'</p><div class="dnd-feed-price-row"><div><small>Retail</small><b>'+money(p.retail_price)+'</b></div><button type="button" class="tier-add" data-add-product="'+escapeStore(p.id)+'" data-price-type="retail" '+(stock<=0||p.retail_price==null?'disabled':'')+'>Add</button></div><div class="dnd-feed-price-row wholesale-row"><div><small>Wholesale</small><b>'+money(p.wholesale_price)+'</b></div><button type="button" class="tier-add wholesale-add" data-add-product="'+escapeStore(p.id)+'" data-price-type="wholesale" '+(stock<=0||p.wholesale_price==null?'disabled':'')+'>Add</button></div></div></article>';
+  return '<article class="product dnd-feed-product" data-product-detail="'+escapeStore(p.id)+'"><div class="product-photo">'+(p.image_url?'<img src="'+escapeStore(p.image_url)+'" alt="'+escapeStore(p.name)+'" loading="lazy" decoding="async" onerror="this.remove()">':'<div class="product-no-image" aria-label="No product image supplied">Image not supplied</div>')+'<span class="stocktag">'+(stock>0?'Available':'Check availability')+'</span></div><div class="product-info"><h3>'+escapeStore(p.name)+'</h3><p class="dnd-product-writeup">'+escapeStore(p.description||p.unit||p.category||'Quality foodstuff, carefully selected for your home and business.')+'</p><div class="dnd-feed-price-row"><div><small>Retail</small><b>'+money(p.retail_price)+'</b></div><button type="button" class="tier-add" data-add-product="'+escapeStore(p.id)+'" data-price-type="retail" '+(stock<=0||p.retail_price==null?'disabled':'')+'>Add</button></div><div class="dnd-feed-price-row wholesale-row"><div><small>Wholesale</small><b>'+money(p.wholesale_price)+'</b></div><button type="button" class="tier-add wholesale-add" data-add-product="'+escapeStore(p.id)+'" data-price-type="wholesale" '+(stock<=0||p.wholesale_price==null?'disabled':'')+'>Add</button></div></div></article>';
  }).join('')||'<div class="empty">No products match your search. Try another product name or contact us.</div>';
  document.querySelectorAll('[data-add-product]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const p=(window.storeProducts||[]).find(x=>String(x.id)===btn.dataset.addProduct);if(p)add(p.name,btn.dataset.priceType);}));
  document.querySelectorAll('[data-product-detail]').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('[data-add-product]'))return;const p=(window.storeProducts||[]).find(x=>String(x.id)===card.dataset.productDetail);if(p)openDndProductDetail(p);}));
@@ -404,21 +388,30 @@ loadStoreProducts();recordWebsiteVisit();
 <script id="dnd-consolidated-screen-controller">
 (function(){
  const valid=['home','search','orders','support','profile'];
+ const sectionIds=['home','shop','about','location','profile','contact','track-order'];
  function show(screen){
   if(!valid.includes(screen))return;
   document.body.setAttribute('data-dnd-screen',screen);
   document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.dock===screen));
+  document.querySelectorAll('[data-dnd-page-link]').forEach(b=>b.classList.toggle('active',b.dataset.dndPageLink===screen));
   if(screen==='orders'&&typeof window.dndUpdateCartScreen==='function')window.dndUpdateCartScreen();
+  if(screen==='search'){
+   const search=document.getElementById('productSearch');
+   const navSearch=document.getElementById('navProductSearch');
+   if(search&&navSearch&&navSearch.value)search.value=navSearch.value;
+   setTimeout(()=>search?.focus({preventScroll:true}),160);
+  }
   window.scrollTo({top:0,behavior:'instant'});
-  if(screen==='search')setTimeout(()=>document.getElementById('productSearch')?.focus({preventScroll:true}),180);
  }
  document.addEventListener('click',function(e){
   const dock=e.target.closest('.dock-item');
-  if(dock){e.preventDefault();e.stopImmediatePropagation();show(dock.dataset.dock);}
+  if(dock){e.preventDefault();e.stopImmediatePropagation();show(dock.dataset.dock);return;}
   const goto=e.target.closest('[data-dnd-goto]');
-  if(goto){e.preventDefault();show(goto.dataset.dndGoto);}
-  if(e.target.closest('#dndExploreProducts'))show('search');
-  if(e.target.closest('#dndLiveChatButton,#dndProfileChatLink,#dndBulkChatButton'))show('support');
+  if(goto){e.preventDefault();show(goto.dataset.dndGoto);return;}
+  if(e.target.closest('#dndExploreProducts')){e.preventDefault();show('search');return;}
+  if(e.target.closest('#dndLiveChatButton,#dndProfileChatLink,#dndBulkChatButton')){show('support');return;}
+  const searchTrigger=e.target.closest('#navProductSearch');
+  if(searchTrigger)show('search');
  },true);
  document.addEventListener('DOMContentLoaded',()=>show('home'));
  show('home');
