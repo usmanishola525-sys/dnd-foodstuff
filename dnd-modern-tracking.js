@@ -95,6 +95,7 @@
      localStorage.setItem('dnd_last_order',JSON.stringify({orderId:id,trackingToken:token,deliveryAddress:address}));
      destination=null;lastRouteAt=0;
      if(address)await getDestination(address);
+     await loadMapAssets();
      await refresh();
     }
    }catch(e){console.warn('DND destination lookup',e);}
@@ -102,7 +103,19 @@
   return result;
  };
  window.refreshLiveDelivery=refresh;
- const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(link);
- const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=()=>{if($('dndLiveDelivery'))refresh();};document.head.appendChild(script);
- setInterval(()=>{if($('dndLiveDelivery'))refresh();},15000);
+ let mapAssetsPromise=null;
+ function loadMapAssets(){
+  if(window.L)return Promise.resolve();
+  if(mapAssetsPromise)return mapAssetsPromise;
+  mapAssetsPromise=new Promise((resolve,reject)=>{
+   if(!document.querySelector('link[data-dnd-leaflet]')){
+    const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';link.dataset.dndLeaflet='1';document.head.appendChild(link);
+   }
+   const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=resolve;script.onerror=()=>{mapAssetsPromise=null;reject(Error('Map library could not load'));};document.head.appendChild(script);
+  });
+  return mapAssetsPromise;
+ }
+ const originalRefresh=window.refreshLiveDelivery;
+ window.refreshLiveDelivery=async()=>{if(!$('dndLiveDelivery'))return;try{await loadMapAssets();await refresh();}catch(e){console.warn('DND map unavailable',e);}};
+ setInterval(()=>{const panel=$('dndLiveDelivery');const orderScreen=document.body.dataset.dndScreen==='orders';if(panel&&orderScreen&&!document.hidden&&panel.offsetParent!==null&&window.L)refresh();},20000);
 })();
