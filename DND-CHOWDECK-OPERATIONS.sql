@@ -292,8 +292,8 @@ BEGIN
     rp.created_at
   LIMIT 1;
   IF selected_rider IS NOT NULL THEN
-    INSERT INTO public.delivery_assignments(order_id,rider_id,status)
-      VALUES(NEW.id,selected_rider,'offered');
+    INSERT INTO public.delivery_assignments(order_id,rider_id,status,delivery_address)
+      VALUES(NEW.id,selected_rider,'offered',COALESCE(NULLIF(trim(NEW.delivery_address),''),'Address to be confirmed by DND'));
   END IF;
   RETURN NEW;
 END $$;
@@ -317,8 +317,9 @@ BEGIN
     ORDER BY (SELECT max(da.assigned_at) FROM public.delivery_assignments da WHERE da.rider_id=rp.user_id) NULLS FIRST
     LIMIT 1;
     IF selected_rider IS NOT NULL THEN
-      INSERT INTO public.delivery_assignments(order_id,rider_id,status)
-        VALUES(NEW.order_id,selected_rider,'offered');
+      INSERT INTO public.delivery_assignments(order_id,rider_id,status,delivery_address)
+        SELECT NEW.order_id,selected_rider,'offered',COALESCE(NULLIF(trim(o.delivery_address),''),'Address to be confirmed by DND')
+        FROM public.orders o WHERE o.id=NEW.order_id;
     END IF;
   END IF;
   RETURN NEW;
