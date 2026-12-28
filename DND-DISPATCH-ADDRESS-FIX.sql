@@ -86,4 +86,40 @@ BEGIN
   RETURN NEW;
 END $$;
 
+
+-- FIX: the installed status CHECK constraint predates the current rider workflow.
+-- Keep the delivery states used by the rider portal and preserve any legacy
+-- values already present in this table.
+DO $
+DECLARE
+  existing_values text[];
+  allowed_values text[];
+  constraint_name text;
+BEGIN
+  SELECT COALESCE(array_agg(DISTINCT status), ARRAY[]::text[])
+    INTO existing_values
+  FROM public.delivery_assignments
+  WHERE status IS NOT NULL;
+
+  allowed_values := ARRAY[
+    'offered','accepted','arrived_pickup','picked_up',
+    'on_the_way','delivered','cancelled',
+    'pending','assigned','in_progress','completed','rejected'
+  ]::text[] || existing_values;
+
+  FOR constraint_name IN
+    SELECT c.conname
+    FROM pg_constraint c
+    WHERE c.conrelid='public.delivery_assignments'::regclass
+      AND c.contype='c'
+      AND pg_get_constraintdef(c.oid) ILIKE '%status%'
+  LOOP
+    EXECUTE format('ALTER TABLE public.delivery_assignments DROP CONSTRAINT %I', constraint_name);
+  END LOOP;
+
+  ALTER TABLE public.delivery_assignments
+    ADD CONSTRAINT delivery_assignments_status_check
+    CHECK (status = ANY (allowed_values));
+END $;
+
 NOTIFY pgrst,'reload schema';
