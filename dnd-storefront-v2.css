@@ -311,3 +311,55 @@ button,input,textarea,select{font-family:inherit}
 .live-map svg{width:100%;height:100%;display:block}
 .map-overlay{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;color:#115B2E;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 @media(max-width:700px){.dnd-reference-category .dnd-category-icon{font-size:25px}.dnd-reference-category .dnd-palm-oil-art{width:44px;height:44px}}
+
+
+/* DND Gemini reference visual migration — preserve existing live Supabase workflows */
+:root{
+ --green:#115B2E;--deep:#0B4120;--lime:#EDF7F0;--pale:#EDF7F0;
+ --gold:#F5C542;--ink:#15221B;--muted:#5C6B62;--line:#E2E8E4;
+ --white:#FFFFFF;--shadow:0 2px 10px rgba(17,91,46,.08);
+}
+html{scroll-behavior:smooth}
+body{background:#E9F0EC;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.brand-wordmark{color:#115B2E}
+.dnd-app-location{background:#EDF7F0;border:1px solid #CFE7D6;border-radius:10px;color:#15221B}
+.hero{background:linear-gradient(125deg,#0B4120 0%,#115B2E 60%,#1E7A42 100%);border-radius:16px;box-shadow:none}
+.hero-backdrop{background:transparent}
+.hero h1{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.2}
+.hero h1 span{color:#F5C542}
+.hero-copy{font-size:13px;line-height:1.5}
+.hero .btn,.btn{border-radius:10px;background:#115B2E}
+.hero .btn.lime,.btn.lime{background:#F5C542;color:#1A2B1F;border-radius:99px}
+.section-head h2,.dnd-orders-head h2{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;font-weight:800;color:#15221B}
+.dnd-category{background:#fff;border:1px solid #E2E8E4;border-radius:12px;color:#15221B;box-shadow:none}
+.dnd-category.active,.dnd-category[aria-pressed="true"]{background:#115B2E;color:#fff;border-color:#115B2E}
+.product{border:1px solid #E2E8E4;border-radius:14px;box-shadow:0 2px 10px rgba(17,91,46,.08)}
+.product-photo{background:#fff}
+.product-info h3{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:700}
+.dnd-card-price{color:#115B2E;font-size:15px;font-weight:800}
+.product .addbtn{background:#115B2E;border-radius:10px}
+.dnd-order-panel,.dnd-help-card,.dnd-profile-group{border-radius:14px;box-shadow:0 2px 10px rgba(17,91,46,.08)}
+.dnd-mobile-dock{background:#fff;border-top:1px solid #E2E8E4;box-shadow:0 -2px 10px rgba(17,91,46,.06)}
+.dock-item.active{color:#115B2E}
+.dock-item.active:after{background:#115B2E}
+.checkout-panel{border-radius:16px}
+.checkout-panel input,.checkout-panel textarea,.checkout-panel select{border-radius:8px}
+@media(max-width:700px){
+ body{background:#E9F0EC}
+ body[data-dnd-screen] .shell{width:calc(100% - 28px)}
+ body[data-dnd-screen] .hero{width:calc(100% - 28px);margin:10px auto 16px;border-radius:16px;min-height:220px}
+ body[data-dnd-screen] .hero-backdrop{min-height:220px}
+ body[data-dnd-screen] .hero-copy-wrap{padding:20px}
+ body[data-dnd-screen] .hero h1{font-size:22px;max-width:65%}
+ body[data-dnd-screen] .hero-copy{font-size:12px;max-width:65%}
+ body[data-dnd-screen] .dnd-categories{display:flex;overflow-x:auto;gap:10px;padding-bottom:6px;scrollbar-width:none}
+ body[data-dnd-screen] .dnd-category{flex:0 0 78px;min-height:76px;border-radius:12px;font-size:11px}
+ body[data-dnd-screen] .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body[data-dnd-screen] .product{border-radius:14px;padding:0}
+ body[data-dnd-screen] .product-photo{height:105px}
+ body[data-dnd-screen] .product-info{padding:12px}
+ body[data-dnd-screen] .product-info h3{font-size:13px}
+ body[data-dnd-screen] .dnd-card-price{font-size:15px}
+ body[data-dnd-screen] .product .addbtn{min-height:38px;font-size:12px}
+}
